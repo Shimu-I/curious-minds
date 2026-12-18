@@ -77,17 +77,27 @@
       "id": "001",
       "title": "Project foundation",
       "delivered": "2026-12-18T20:14+06:00",
-      "tested_on": null,
-      "result": null,
-      "feedback": []
+      "tested_on": "2026-12-18T20:26+06:00",
+      "result": "pass",
+      "feedback": [
+        {
+          "at": "2026-12-18T20:26+06:00",
+          "text": "Setup, 39 tests, API start, /health and /docs fine on Ubuntu, Python 3.12"
+        }
+      ]
     },
     {
       "id": "002",
       "title": "Paper library",
       "delivered": "2026-12-18T20:14+06:00",
-      "tested_on": null,
-      "result": null,
-      "feedback": []
+      "tested_on": "2026-12-18T20:26+06:00",
+      "result": "partial",
+      "feedback": [
+        {
+          "at": "2026-12-18T20:26+06:00",
+          "text": "Setup, 39 tests, schema 2, /docs fine. Upload, search, delete not tried by hand"
+        }
+      ]
     }
   ],
   "activity": [
@@ -142,6 +152,14 @@
     {
       "at": "2026-12-18T20:14+06:00",
       "text": "Update 002 delivered: Paper library"
+    },
+    {
+      "at": "2026-12-18T20:26+06:00",
+      "text": "Update 001 tested: pass (Setup, 39 tests, API start, /health and /docs fine on Ubuntu, Python 3.12)"
+    },
+    {
+      "at": "2026-12-18T20:26+06:00",
+      "text": "Update 002 tested: partial (Setup, 39 tests, schema 2, /docs fine. Upload, search, delete not tried by hand)"
     }
   ]
 }

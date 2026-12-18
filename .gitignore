@@ -1,2 +1,17 @@
-/images
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
 
+# Local data stays local: keep the folders, ignore the contents
+data/papers/*
+data/extracted/*
+data/indexes/*
+data/database/*
+!data/*/.gitkeep
+
+# Update tooling state (per machine)
+.twcm/
+.twcm-backups/

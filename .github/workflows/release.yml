@@ -1,0 +1,37 @@
+name: Release
+
+# TWCM is a local-first app, so "deployment" means publishing a tested, versioned
+# source bundle that anyone can download and run. Trigger it by pushing a tag:
+#   git tag -a v0.1.0 -m "TWCM 0.1.0" && git push origin v0.1.0
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+      - name: Lint and test
+        run: |
+          ruff check .
+          pytest
+      - name: Build source bundle
+        run: git archive --format=tar.gz --prefix=twcm-${{ github.ref_name }}/ -o twcm-${{ github.ref_name }}.tar.gz HEAD
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: twcm-${{ github.ref_name }}.tar.gz
+          generate_release_notes: true

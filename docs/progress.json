@@ -1,0 +1,95 @@
+{
+  "project": "TWCM (The World of Curious Minds)",
+  "references": {
+    "Requirements document": "https://claude.ai/artifact/Nc3pE2jXZrf8FGwJUkJXiv",
+    "Home page prototype (private until shared)": "https://claude.ai/artifact/36o9XGefdmB1vYgqo5X6mJ"
+  },
+  "decisions": [
+    {
+      "id": "D-001",
+      "title": "Project name",
+      "detail": "The project is called TWCM, The World of Curious Minds.",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "D-002",
+      "title": "Local first, no frontier APIs",
+      "detail": "Document processing, AI inference, indexing and personal data stay on the user's machine. The community layer is optional, online and comes later.",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "D-003",
+      "title": "Requirements document is the reference",
+      "detail": "All building follows the TWCM requirements document. Any scope change is recorded here as a decision.",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "D-004",
+      "title": "Stack",
+      "detail": "Python and FastAPI backend, SQLite with ordered migrations, modular monolith. React and TypeScript frontend arrives in a later update.",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "D-005",
+      "title": "Delivery workflow",
+      "detail": "One numbered update script at a time, applied in order. Each update is tested by the user and feedback is recorded before the next update starts.",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "D-006",
+      "title": "CI/CD",
+      "detail": "GitHub Actions. CI runs lint and tests on every push and pull request. A v* tag runs a release that publishes a tested source bundle. No server deployment, because the app runs locally.",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "D-007",
+      "title": "Prototype role",
+      "detail": "The published home page prototype is a visual reference. The real frontend follows the backend library features, starting in a later update.",
+      "date": "2026-12-18"
+    }
+  ],
+  "updates": [
+    {
+      "id": "001",
+      "title": "Project foundation",
+      "delivered": "2026-12-18T20:25+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-001: Project name"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-002: Local first, no frontier APIs"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-003: Requirements document is the reference"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-004: Stack"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-005: Delivery workflow"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-006: CI/CD"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-007: Prototype role"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Update 001 delivered: Project foundation"
+    }
+  ]
+}

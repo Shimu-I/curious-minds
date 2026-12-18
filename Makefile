@@ -1,0 +1,19 @@
+.PHONY: setup run test lint fmt log
+
+setup:
+	bash scripts/setup_env.sh
+
+run:
+	.venv/bin/uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+
+test:
+	.venv/bin/pytest
+
+lint:
+	.venv/bin/ruff check .
+
+fmt:
+	.venv/bin/ruff check --fix .
+
+log:
+	python3 scripts/twcm_log.py show

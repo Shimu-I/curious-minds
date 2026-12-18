@@ -76,7 +76,7 @@
     {
       "id": "001",
       "title": "Project foundation",
-      "delivered": "2026-12-18T20:25+06:00",
+      "delivered": "2026-12-18T20:14+06:00",
       "tested_on": null,
       "result": null,
       "feedback": []
@@ -84,7 +84,7 @@
     {
       "id": "002",
       "title": "Paper library",
-      "delivered": "2026-12-18T20:25+06:00",
+      "delivered": "2026-12-18T20:14+06:00",
       "tested_on": null,
       "result": null,
       "feedback": []
@@ -92,55 +92,55 @@
   ],
   "activity": [
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-001: Project name"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-002: Local first, no frontier APIs"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-003: Requirements document is the reference"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-004: Stack"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-005: Delivery workflow"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-006: CI/CD"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-007: Prototype role"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Update 001 delivered: Project foundation"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-008: Duplicate handling"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-009: Original files are kept untouched"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-010: Metadata is best effort and editable"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Decision D-011: Upload limits"
     },
     {
-      "at": "2026-12-18T20:25+06:00",
+      "at": "2026-12-18T20:14+06:00",
       "text": "Update 002 delivered: Paper library"
     }
   ]

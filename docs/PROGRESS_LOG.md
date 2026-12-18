@@ -18,8 +18,8 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 | # | Title | Delivered | Tested | Result | Feedback items |
 | --- | --- | --- | --- | --- | --- |
-| 001 | Project foundation | 2026-12-18T20:25+06:00 | not yet | - | 0 |
-| 002 | Paper library | 2026-12-18T20:25+06:00 | not yet | - | 0 |
+| 001 | Project foundation | 2026-12-18T20:14+06:00 | not yet | - | 0 |
+| 002 | Paper library | 2026-12-18T20:14+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -37,16 +37,16 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Activity log
 
-- 2026-12-18T20:25+06:00  Decision D-001: Project name
-- 2026-12-18T20:25+06:00  Decision D-002: Local first, no frontier APIs
-- 2026-12-18T20:25+06:00  Decision D-003: Requirements document is the reference
-- 2026-12-18T20:25+06:00  Decision D-004: Stack
-- 2026-12-18T20:25+06:00  Decision D-005: Delivery workflow
-- 2026-12-18T20:25+06:00  Decision D-006: CI/CD
-- 2026-12-18T20:25+06:00  Decision D-007: Prototype role
-- 2026-12-18T20:25+06:00  Update 001 delivered: Project foundation
-- 2026-12-18T20:25+06:00  Decision D-008: Duplicate handling
-- 2026-12-18T20:25+06:00  Decision D-009: Original files are kept untouched
-- 2026-12-18T20:25+06:00  Decision D-010: Metadata is best effort and editable
-- 2026-12-18T20:25+06:00  Decision D-011: Upload limits
-- 2026-12-18T20:25+06:00  Update 002 delivered: Paper library
+- 2026-12-18T20:14+06:00  Decision D-001: Project name
+- 2026-12-18T20:14+06:00  Decision D-002: Local first, no frontier APIs
+- 2026-12-18T20:14+06:00  Decision D-003: Requirements document is the reference
+- 2026-12-18T20:14+06:00  Decision D-004: Stack
+- 2026-12-18T20:14+06:00  Decision D-005: Delivery workflow
+- 2026-12-18T20:14+06:00  Decision D-006: CI/CD
+- 2026-12-18T20:14+06:00  Decision D-007: Prototype role
+- 2026-12-18T20:14+06:00  Update 001 delivered: Project foundation
+- 2026-12-18T20:14+06:00  Decision D-008: Duplicate handling
+- 2026-12-18T20:14+06:00  Decision D-009: Original files are kept untouched
+- 2026-12-18T20:14+06:00  Decision D-010: Metadata is best effort and editable
+- 2026-12-18T20:14+06:00  Decision D-011: Upload limits
+- 2026-12-18T20:14+06:00  Update 002 delivered: Paper library

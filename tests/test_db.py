@@ -20,7 +20,7 @@ def test_each_migration_recorded_once(tmp_path):
     finally:
         conn.close()
     assert [r["version"] for r in rows] == [m[0] for m in MIGRATIONS]
-    assert {"schema_migrations", "app_meta"} <= tables
+    assert {"schema_migrations", "app_meta", "papers"} <= tables
 
 
 def test_migration_versions_are_strictly_increasing():

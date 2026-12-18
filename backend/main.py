@@ -1,16 +1,20 @@
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from backend import __version__
-from backend.api import health
+from backend.api import health, papers
 from backend.config import get_settings
 from backend.db import init_db
+from backend.documents.errors import PaperError
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    init_db(get_settings().db_path)
+    settings = get_settings()
+    settings.papers_dir.mkdir(parents=True, exist_ok=True)
+    init_db(settings.db_path)
     yield
 
 
@@ -21,7 +25,13 @@ def create_app() -> FastAPI:
         version=__version__,
         lifespan=lifespan,
     )
+
+    @app.exception_handler(PaperError)
+    async def paper_error_handler(request: Request, exc: PaperError):
+        return JSONResponse(status_code=exc.status_code, content={"detail": exc.to_detail()})
+
     app.include_router(health.router)
+    app.include_router(papers.router)
     return app
 
 

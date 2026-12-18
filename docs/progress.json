@@ -46,12 +46,44 @@
       "title": "Prototype role",
       "detail": "The published home page prototype is a visual reference. The real frontend follows the backend library features, starting in a later update.",
       "date": "2026-12-18"
+    },
+    {
+      "id": "D-008",
+      "title": "Duplicate handling",
+      "detail": "An exact duplicate (same SHA-256 of the file) is rejected with a link to the existing paper. A different file with the same DOI is accepted with a warning, because it may be a newer version.",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "D-009",
+      "title": "Original files are kept untouched",
+      "detail": "Each upload is stored as data/papers/ID.pdf, named by id and never by the uploaded name, so a hostile file name cannot escape the folder. The database holds details only. The original PDF can always be opened again.",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "D-010",
+      "title": "Metadata is best effort and editable",
+      "detail": "Title comes from clean PDF metadata, else the largest text on page one, else the file name. DOI is found on the first two pages. Authors come from PDF metadata only. Year is never guessed. Everything can be corrected with PATCH.",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "D-011",
+      "title": "Upload limits",
+      "detail": "50 MB by default, changed with TWCM_MAX_UPLOAD_MB. Password protected PDFs are rejected for now with a clear message. Scanned PDFs are accepted but not read by OCR until a later update.",
+      "date": "2026-12-18"
     }
   ],
   "updates": [
     {
       "id": "001",
       "title": "Project foundation",
+      "delivered": "2026-12-18T20:25+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
+    },
+    {
+      "id": "002",
+      "title": "Paper library",
       "delivered": "2026-12-18T20:25+06:00",
       "tested_on": null,
       "result": null,
@@ -90,6 +122,26 @@
     {
       "at": "2026-12-18T20:25+06:00",
       "text": "Update 001 delivered: Project foundation"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-008: Duplicate handling"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-009: Original files are kept untouched"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-010: Metadata is best effort and editable"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Decision D-011: Upload limits"
+    },
+    {
+      "at": "2026-12-18T20:25+06:00",
+      "text": "Update 002 delivered: Paper library"
     }
   ]
 }

@@ -19,12 +19,35 @@ MIGRATIONS = [
         );
         """,
     ),
+    (
+        2,
+        "papers",
+        """
+        CREATE TABLE papers (
+            id             TEXT PRIMARY KEY,
+            title          TEXT NOT NULL,
+            authors        TEXT NOT NULL DEFAULT '',
+            doi            TEXT,
+            year           INTEGER,
+            file_name      TEXT NOT NULL,
+            file_hash      TEXT NOT NULL UNIQUE,
+            file_size      INTEGER NOT NULL,
+            page_count     INTEGER NOT NULL,
+            reading_status TEXT NOT NULL DEFAULT 'unread'
+                CHECK (reading_status IN ('unread', 'reading', 'understood', 'revisit')),
+            created_at     TEXT NOT NULL,
+            updated_at     TEXT NOT NULL
+        );
+        CREATE INDEX idx_papers_doi ON papers (doi);
+        CREATE INDEX idx_papers_created ON papers (created_at);
+        """,
+    ),
 ]
 
 
 def connect(db_path: Path) -> sqlite3.Connection:
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(db_path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn

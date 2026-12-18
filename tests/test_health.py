@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 
 from backend import __version__
+from backend.db import MIGRATIONS
 from backend.main import create_app
 
 
@@ -10,7 +11,7 @@ def test_health_reports_ok_and_creates_database(data_dir):
     assert body["app"] == "TWCM"
     assert body["version"] == __version__
     assert body["status"] == "ok"
-    assert body["database"] == {"ok": True, "schema_version": 1}
+    assert body["database"] == {"ok": True, "schema_version": MIGRATIONS[-1][0]}
     assert (data_dir / "database" / "twcm.db").exists()
 
 

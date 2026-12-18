@@ -34,6 +34,27 @@ python3 scripts/twcm_log.py feedback NNN "anything you want changed"
 python3 scripts/twcm_log.py show
 ```
 
+## Paper library (from update 002)
+
+Start the API with `make run`, then open http://127.0.0.1:8000/docs to try everything in the browser, or use curl:
+
+```bash
+.venv/bin/python scripts/make_sample_pdf.py                     # makes samples/sample_paper.pdf
+curl -F "file=@samples/sample_paper.pdf" http://127.0.0.1:8000/papers
+curl "http://127.0.0.1:8000/papers?q=curious"
+```
+
+| Method and path | What it does |
+| --- | --- |
+| `POST /papers` | Upload a PDF. Rejects non-PDFs, damaged, encrypted, empty and oversized files, and exact duplicates |
+| `GET /papers` | List papers. Filters: `q` (title, authors, DOI), `reading_status`, `limit`, `offset` |
+| `GET /papers/{id}` | One paper's details |
+| `PATCH /papers/{id}` | Correct title, authors, DOI, year, or set reading status |
+| `DELETE /papers/{id}` | Remove the paper and its stored file |
+| `GET /papers/{id}/file` | Open the original PDF, unchanged |
+
+The upload limit is 50 MB. Change it with `TWCM_MAX_UPLOAD_MB`.
+
 ## Layout
 
 | Folder | Purpose |

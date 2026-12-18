@@ -4,10 +4,10 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Summary
 
-- Updates delivered: **1**
+- Updates delivered: **2**
 - Updates tested: **0** (pass 0, partial 0, fail 0)
 - Updates with feedback: **0**
-- Awaiting your test: #001
+- Awaiting your test: #001, #002
 
 ## References
 
@@ -19,6 +19,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 | # | Title | Delivered | Tested | Result | Feedback items |
 | --- | --- | --- | --- | --- | --- |
 | 001 | Project foundation | 2026-12-18T20:25+06:00 | not yet | - | 0 |
+| 002 | Paper library | 2026-12-18T20:25+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -29,6 +30,10 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - **D-005 Delivery workflow** (2026-12-18). One numbered update script at a time, applied in order. Each update is tested by the user and feedback is recorded before the next update starts.
 - **D-006 CI/CD** (2026-12-18). GitHub Actions. CI runs lint and tests on every push and pull request. A v* tag runs a release that publishes a tested source bundle. No server deployment, because the app runs locally.
 - **D-007 Prototype role** (2026-12-18). The published home page prototype is a visual reference. The real frontend follows the backend library features, starting in a later update.
+- **D-008 Duplicate handling** (2026-12-18). An exact duplicate (same SHA-256 of the file) is rejected with a link to the existing paper. A different file with the same DOI is accepted with a warning, because it may be a newer version.
+- **D-009 Original files are kept untouched** (2026-12-18). Each upload is stored as data/papers/ID.pdf, named by id and never by the uploaded name, so a hostile file name cannot escape the folder. The database holds details only. The original PDF can always be opened again.
+- **D-010 Metadata is best effort and editable** (2026-12-18). Title comes from clean PDF metadata, else the largest text on page one, else the file name. DOI is found on the first two pages. Authors come from PDF metadata only. Year is never guessed. Everything can be corrected with PATCH.
+- **D-011 Upload limits** (2026-12-18). 50 MB by default, changed with TWCM_MAX_UPLOAD_MB. Password protected PDFs are rejected for now with a clear message. Scanned PDFs are accepted but not read by OCR until a later update.
 
 ## Activity log
 
@@ -40,3 +45,8 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - 2026-12-18T20:25+06:00  Decision D-006: CI/CD
 - 2026-12-18T20:25+06:00  Decision D-007: Prototype role
 - 2026-12-18T20:25+06:00  Update 001 delivered: Project foundation
+- 2026-12-18T20:25+06:00  Decision D-008: Duplicate handling
+- 2026-12-18T20:25+06:00  Decision D-009: Original files are kept untouched
+- 2026-12-18T20:25+06:00  Decision D-010: Metadata is best effort and editable
+- 2026-12-18T20:25+06:00  Decision D-011: Upload limits
+- 2026-12-18T20:25+06:00  Update 002 delivered: Paper library

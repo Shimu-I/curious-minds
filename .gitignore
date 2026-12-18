@@ -12,6 +12,9 @@ data/indexes/*
 data/database/*
 !data/*/.gitkeep
 
+# Sample PDFs made by scripts/make_sample_pdf.py
+samples/
+
 # Update tooling state (per machine)
 .twcm/
 .twcm-backups/

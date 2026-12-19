@@ -42,6 +42,51 @@ MIGRATIONS = [
         CREATE INDEX idx_papers_created ON papers (created_at);
         """,
     ),
+    (
+        3,
+        "dissection",
+        """
+        CREATE TABLE paper_processing (
+            paper_id       TEXT PRIMARY KEY REFERENCES papers (id) ON DELETE CASCADE,
+            status         TEXT NOT NULL
+                CHECK (status IN ('pending', 'processing', 'done', 'failed')),
+            error          TEXT,
+            warnings       TEXT NOT NULL DEFAULT '[]',
+            parser_version TEXT,
+            detected_title TEXT,
+            section_count  INTEGER NOT NULL DEFAULT 0,
+            chunk_count    INTEGER NOT NULL DEFAULT 0,
+            started_at     TEXT,
+            finished_at    TEXT,
+            updated_at     TEXT NOT NULL
+        );
+        CREATE TABLE paper_sections (
+            id         INTEGER PRIMARY KEY AUTOINCREMENT,
+            paper_id   TEXT NOT NULL REFERENCES papers (id) ON DELETE CASCADE,
+            ordinal    INTEGER NOT NULL,
+            level      INTEGER NOT NULL,
+            title      TEXT NOT NULL,
+            page_start INTEGER NOT NULL,
+            page_end   INTEGER NOT NULL,
+            UNIQUE (paper_id, ordinal)
+        );
+        CREATE TABLE document_chunks (
+            id         INTEGER PRIMARY KEY AUTOINCREMENT,
+            paper_id   TEXT NOT NULL REFERENCES papers (id) ON DELETE CASCADE,
+            section_id INTEGER NOT NULL REFERENCES paper_sections (id) ON DELETE CASCADE,
+            ordinal    INTEGER NOT NULL,
+            kind       TEXT NOT NULL CHECK (kind IN ('paragraph', 'caption', 'reference')),
+            page       INTEGER NOT NULL,
+            page_end   INTEGER NOT NULL,
+            bbox       TEXT NOT NULL,
+            content    TEXT NOT NULL,
+            char_count INTEGER NOT NULL,
+            UNIQUE (paper_id, ordinal)
+        );
+        CREATE INDEX idx_chunks_section ON document_chunks (section_id);
+        CREATE INDEX idx_chunks_page ON document_chunks (paper_id, page);
+        """,
+    ),
 ]
 
 
@@ -50,6 +95,7 @@ def connect(db_path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(db_path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA busy_timeout = 5000")  # wait briefly instead of failing on a lock
     return conn
 
 
@@ -57,6 +103,7 @@ def init_db(db_path: Path) -> int:
     """Apply pending migrations and return the current schema version."""
     conn = connect(db_path)
     try:
+        conn.execute("PRAGMA journal_mode = WAL")  # readers keep working during background writes
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS schema_migrations (

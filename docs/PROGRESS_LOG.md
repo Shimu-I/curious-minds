@@ -4,15 +4,16 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Summary
 
-- Updates delivered: **2**
+- Updates delivered: **4**
 - Updates tested: **2** (pass 1, partial 1, fail 0)
-- Updates with feedback: **2**
-- Awaiting your test: none
+- Updates with feedback: **3**
+- Awaiting your test: #003, #004
 
 ## References
 
 - **Requirements document:** https://claude.ai/artifact/Nc3pE2jXZrf8FGwJUkJXiv
 - **Home page prototype (private until shared):** https://claude.ai/artifact/36o9XGefdmB1vYgqo5X6mJ
+- **repository:** https://github.com/Shimu-I/curious-minds
 
 ## Update ledger
 
@@ -20,6 +21,8 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 | --- | --- | --- | --- | --- | --- |
 | 001 | Project foundation | 2026-12-18T20:14+06:00 | 2026-12-18T20:26+06:00 | pass | 1 |
 | 002 | Paper library | 2026-12-18T20:14+06:00 | 2026-12-18T20:26+06:00 | partial | 1 |
+| 003 | Dissection foundation | 2026-12-19T01:31+06:00 | not yet | - | 1 |
+| 004 | Parser tuning | 2026-12-20T04:45+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -34,11 +37,19 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - **D-009 Original files are kept untouched** (2026-12-18). Each upload is stored as data/papers/ID.pdf, named by id and never by the uploaded name, so a hostile file name cannot escape the folder. The database holds details only. The original PDF can always be opened again.
 - **D-010 Metadata is best effort and editable** (2026-12-18). Title comes from clean PDF metadata, else the largest text on page one, else the file name. DOI is found on the first two pages. Authors come from PDF metadata only. Year is never guessed. Everything can be corrected with PATCH.
 - **D-011 Upload limits** (2026-12-18). 50 MB by default, changed with TWCM_MAX_UPLOAD_MB. Password protected PDFs are rejected for now with a clear message. Scanned PDFs are accepted but not read by OCR until a later update.
+- **D-012 Git history belongs to the owner only** (2026-12-19). Commits use the owner's own git name and email with no co-author or tool lines. One commit per update named Update NNN: Title. Delivery scripts and extra virtual environments stay out of git.
+- **D-013 The project doc is the home of decisions, features and plans** (2026-12-19). Every decision, feature and plan is also written into the requirements doc, sections 19 to 21, in the same update that introduces it.
+- **D-014 Layout rules instead of GROBID for now** (2026-12-19). Sections come from layout rules on PyMuPDF output (font size, boldness, numbering, columns), behind one function, parse_pdf, that can be swapped for a better parser later. GROBID is deferred because it needs an extra service.
+- **D-015 Passage text is cleaned, the source stays reachable** (2026-12-19). Hyphenated line ends are joined and lines are merged into paragraphs. Every passage keeps its page and its position (bbox), so the original is always one step away. Known limit: a real hyphen at a line end, as in self-attention, can be removed.
+- **D-016 Processing again replaces sections and chunks** (2026-12-19). Sections and passages get new ids when a paper is processed again. Notes and highlights built later must anchor to page and position, never to passage ids, so parser improvements cannot break saved notes.
+- **D-017 Processing runs in the background** (2026-12-19). Upload returns at once and processing_status shows pending. A run interrupted by a restart is marked failed and is re-run on request. Papers from before this update are picked up with POST /papers/process-all.
+- **D-018 Heading level comes from print size** (2026-12-20). A heading's level is its rank by print size (biggest is level 1, capped at 3). Numbering can only push a heading deeper, never higher, so a small numbered list item such as 1. Chunking stays below the larger heading above it. Abstract, References, Bibliography, Acknowledgements and Appendix are always level 1. Lines that start with a bullet are never headings.
 
 ## Feedback
 
 - Update 001 (2026-12-18T20:26+06:00): Setup, 39 tests, API start, /health and /docs fine on Ubuntu, Python 3.12
 - Update 002 (2026-12-18T20:26+06:00): Setup, 39 tests, schema 2, /docs fine. Upload, search, delete not tried by hand
+- Update 003 (2026-12-20T04:45+06:00): Real test on a 42-page roadmap PDF: sections and pages were right, but numbered list items came out as level 1 and bullet lines were treated as headings. Fixed in 004.
 
 ## Activity log
 
@@ -57,3 +68,13 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - 2026-12-18T20:14+06:00  Update 002 delivered: Paper library
 - 2026-12-18T20:26+06:00  Update 001 tested: pass (Setup, 39 tests, API start, /health and /docs fine on Ubuntu, Python 3.12)
 - 2026-12-18T20:26+06:00  Update 002 tested: partial (Setup, 39 tests, schema 2, /docs fine. Upload, search, delete not tried by hand)
+- 2026-12-19T01:31+06:00  Decision D-012: Git history belongs to the owner only
+- 2026-12-19T01:31+06:00  Decision D-013: The project doc is the home of decisions, features and plans
+- 2026-12-19T01:31+06:00  Decision D-014: Layout rules instead of GROBID for now
+- 2026-12-19T01:31+06:00  Decision D-015: Passage text is cleaned, the source stays reachable
+- 2026-12-19T01:31+06:00  Decision D-016: Processing again replaces sections and chunks
+- 2026-12-19T01:31+06:00  Decision D-017: Processing runs in the background
+- 2026-12-19T01:31+06:00  Update 003 delivered: Dissection foundation
+- 2026-12-20T04:45+06:00  Decision D-018: Heading level comes from print size
+- 2026-12-20T04:45+06:00  Feedback on update 003: Real test on a 42-page roadmap PDF: sections and pages were right, but numbered list items came out as level 1 and bullet lines were treated as headings. Fixed in 004.
+- 2026-12-20T04:45+06:00  Update 004 delivered: Parser tuning

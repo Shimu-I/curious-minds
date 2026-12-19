@@ -18,3 +18,8 @@ samples/
 # Update tooling state (per machine)
 .twcm/
 .twcm-backups/
+
+# Extra virtual environment and delivery scripts (per machine)
+venv/
+twcm-update-*.sh
+twcm-git-history.sh

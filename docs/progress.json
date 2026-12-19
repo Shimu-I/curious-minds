@@ -146,12 +146,16 @@
       "id": "003",
       "title": "Dissection foundation",
       "delivered": "2026-12-19T01:31+06:00",
-      "tested_on": null,
-      "result": null,
+      "tested_on": "2026-12-20T04:50+06:00",
+      "result": "partial",
       "feedback": [
         {
           "at": "2026-12-20T04:45+06:00",
           "text": "Real test on a 42-page roadmap PDF: sections and pages were right, but numbered list items came out as level 1 and bullet lines were treated as headings. Fixed in 004."
+        },
+        {
+          "at": "2026-12-20T04:50+06:00",
+          "text": "74 tests pass. Real guide PDF: levels and bullets wrong, fixed in 004"
         }
       ]
     },
@@ -159,6 +163,19 @@
       "id": "004",
       "title": "Parser tuning",
       "delivered": "2026-12-20T04:45+06:00",
+      "tested_on": "2026-12-20T04:50+06:00",
+      "result": "partial",
+      "feedback": [
+        {
+          "at": "2026-12-20T04:50+06:00",
+          "text": "74 tests pass on my machine. Outline on the guide PDF not rechecked yet"
+        }
+      ]
+    },
+    {
+      "id": "005",
+      "title": "Readable README",
+      "delivered": "2026-12-20T04:55+06:00",
       "tested_on": null,
       "result": null,
       "feedback": []
@@ -264,6 +281,18 @@
     {
       "at": "2026-12-20T04:45+06:00",
       "text": "Update 004 delivered: Parser tuning"
+    },
+    {
+      "at": "2026-12-20T04:50+06:00",
+      "text": "Update 003 tested: partial (74 tests pass. Real guide PDF: levels and bullets wrong, fixed in 004)"
+    },
+    {
+      "at": "2026-12-20T04:50+06:00",
+      "text": "Update 004 tested: partial (74 tests pass on my machine. Outline on the guide PDF not rechecked yet)"
+    },
+    {
+      "at": "2026-12-20T04:55+06:00",
+      "text": "Update 005 delivered: Readable README"
     }
   ]
 }

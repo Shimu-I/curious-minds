@@ -4,10 +4,10 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Summary
 
-- Updates delivered: **4**
-- Updates tested: **2** (pass 1, partial 1, fail 0)
-- Updates with feedback: **3**
-- Awaiting your test: #003, #004
+- Updates delivered: **5**
+- Updates tested: **4** (pass 1, partial 3, fail 0)
+- Updates with feedback: **4**
+- Awaiting your test: #005
 
 ## References
 
@@ -21,8 +21,9 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 | --- | --- | --- | --- | --- | --- |
 | 001 | Project foundation | 2026-12-18T20:14+06:00 | 2026-12-18T20:26+06:00 | pass | 1 |
 | 002 | Paper library | 2026-12-18T20:14+06:00 | 2026-12-18T20:26+06:00 | partial | 1 |
-| 003 | Dissection foundation | 2026-12-19T01:31+06:00 | not yet | - | 1 |
-| 004 | Parser tuning | 2026-12-20T04:45+06:00 | not yet | - | 0 |
+| 003 | Dissection foundation | 2026-12-19T01:31+06:00 | 2026-12-20T04:50+06:00 | partial | 2 |
+| 004 | Parser tuning | 2026-12-20T04:45+06:00 | 2026-12-20T04:50+06:00 | partial | 1 |
+| 005 | Readable README | 2026-12-20T04:55+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -50,6 +51,8 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - Update 001 (2026-12-18T20:26+06:00): Setup, 39 tests, API start, /health and /docs fine on Ubuntu, Python 3.12
 - Update 002 (2026-12-18T20:26+06:00): Setup, 39 tests, schema 2, /docs fine. Upload, search, delete not tried by hand
 - Update 003 (2026-12-20T04:45+06:00): Real test on a 42-page roadmap PDF: sections and pages were right, but numbered list items came out as level 1 and bullet lines were treated as headings. Fixed in 004.
+- Update 003 (2026-12-20T04:50+06:00): 74 tests pass. Real guide PDF: levels and bullets wrong, fixed in 004
+- Update 004 (2026-12-20T04:50+06:00): 74 tests pass on my machine. Outline on the guide PDF not rechecked yet
 
 ## Activity log
 
@@ -78,3 +81,6 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - 2026-12-20T04:45+06:00  Decision D-018: Heading level comes from print size
 - 2026-12-20T04:45+06:00  Feedback on update 003: Real test on a 42-page roadmap PDF: sections and pages were right, but numbered list items came out as level 1 and bullet lines were treated as headings. Fixed in 004.
 - 2026-12-20T04:45+06:00  Update 004 delivered: Parser tuning
+- 2026-12-20T04:50+06:00  Update 003 tested: partial (74 tests pass. Real guide PDF: levels and bullets wrong, fixed in 004)
+- 2026-12-20T04:50+06:00  Update 004 tested: partial (74 tests pass on my machine. Outline on the guide PDF not rechecked yet)
+- 2026-12-20T04:55+06:00  Update 005 delivered: Readable README

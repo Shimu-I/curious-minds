@@ -23,3 +23,7 @@ samples/
 venv/
 twcm-update-*.sh
 twcm-git-history.sh
+
+# Design reference file
+design-references/
+images/

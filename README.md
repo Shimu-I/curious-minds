@@ -55,11 +55,39 @@ curl "http://127.0.0.1:8000/papers?q=curious"
 
 The upload limit is 50 MB. Change it with `TWCM_MAX_UPLOAD_MB`.
 
+## Dissection (from update 003)
+
+Every uploaded paper is split in the background into **sections** and **passages**. Each passage keeps
+its page number and its position on the page (`bbox`: left, top, right, bottom, in PDF points), so it can
+always be traced back to the original. The PDF itself is never changed.
+
+```bash
+curl -F "file=@some_paper.pdf" http://127.0.0.1:8000/papers          # note the "id" in the answer
+curl http://127.0.0.1:8000/papers/ID/processing                       # status: pending, processing, done, failed
+curl http://127.0.0.1:8000/papers/ID/outline                          # the sections in reading order
+curl "http://127.0.0.1:8000/papers/ID/chunks?page=2"                  # passages on page 2
+curl -X POST http://127.0.0.1:8000/papers/process-all                 # papers uploaded before this update
+```
+
+| Method and path | What it does |
+| --- | --- |
+| `GET /papers/{id}/processing` | Status, warnings and counts. `not_started` for papers that were never processed |
+| `POST /papers/{id}/process` | Run again. The new sections replace the old ones (202; 409 if already running) |
+| `POST /papers/process-all` | Process every paper that has no result yet or whose last run failed. Add `?force=true` to redo finished papers too, for example after a parser upgrade |
+| `GET /papers/{id}/outline` | Sections: id, level, title, first and last page, number of passages |
+| `GET /papers/{id}/sections/{section_id}` | One section with all its passages |
+| `GET /papers/{id}/chunks` | Passages. Filters: `page`, `kind` (paragraph, caption, reference), `section_id`, `q`, `limit`, `offset` |
+
+Known limits: scanned PDFs have no text layer and are reported with a `no_text_layer` warning (OCR comes later);
+formulas, tables and figure contents are not interpreted; a real hyphen at the end of a line, as in
+"self-attention", can be joined into "selfattention".
+
 ## Layout
 
 | Folder | Purpose |
 | --- | --- |
 | `backend/` | FastAPI app, configuration, SQLite and migrations |
+| `backend/parsing/` | Reads a PDF and finds its title, sections and passages |
 | `data/` | Your papers, extracted text, indexes and database (ignored by git) |
 | `tests/` | Automated tests |
 | `scripts/` | Environment setup and the progress-log tool |

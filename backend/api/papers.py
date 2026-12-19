@@ -1,11 +1,11 @@
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, File, Query, Response, UploadFile
+from fastapi import APIRouter, BackgroundTasks, File, Query, Response, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from backend.api.deps import Conn
-from backend.documents import pdf, repository, service
+from backend.documents import pdf, processing, repository, service
 from backend.documents.errors import PaperError
 
 router = APIRouter(prefix="/papers", tags=["papers"])
@@ -34,9 +34,15 @@ def _get_or_404(conn, paper_id: str) -> dict:
 def upload_paper(
     file: Annotated[UploadFile, File(description="A research paper saved as a PDF")],
     conn: Conn,
+    background: BackgroundTasks,
 ):
-    """Store the PDF, check it, and record its details. The original file is never modified."""
-    return service.ingest(conn, file.file, file.filename)
+    """Store the PDF, check it, and record its details. The original file is never modified.
+    The paper is then split into sections in the background; follow it with
+    GET /papers/{id}/processing."""
+    paper = service.ingest(conn, file.file, file.filename)
+    processing.queue(conn, paper["id"])
+    background.add_task(processing.process_paper, paper["id"])
+    return {**paper, "processing_status": "pending"}
 
 
 @router.get("", summary="List and search papers")

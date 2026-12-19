@@ -2,7 +2,8 @@
   "project": "TWCM (The World of Curious Minds)",
   "references": {
     "Requirements document": "https://claude.ai/artifact/Nc3pE2jXZrf8FGwJUkJXiv",
-    "Home page prototype (private until shared)": "https://claude.ai/artifact/36o9XGefdmB1vYgqo5X6mJ"
+    "Home page prototype (private until shared)": "https://claude.ai/artifact/36o9XGefdmB1vYgqo5X6mJ",
+    "repository": "https://github.com/Shimu-I/curious-minds"
   },
   "decisions": [
     {
@@ -70,6 +71,48 @@
       "title": "Upload limits",
       "detail": "50 MB by default, changed with TWCM_MAX_UPLOAD_MB. Password protected PDFs are rejected for now with a clear message. Scanned PDFs are accepted but not read by OCR until a later update.",
       "date": "2026-12-18"
+    },
+    {
+      "id": "D-012",
+      "title": "Git history belongs to the owner only",
+      "detail": "Commits use the owner's own git name and email with no co-author or tool lines. One commit per update named Update NNN: Title. Delivery scripts and extra virtual environments stay out of git.",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "D-013",
+      "title": "The project doc is the home of decisions, features and plans",
+      "detail": "Every decision, feature and plan is also written into the requirements doc, sections 19 to 21, in the same update that introduces it.",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "D-014",
+      "title": "Layout rules instead of GROBID for now",
+      "detail": "Sections come from layout rules on PyMuPDF output (font size, boldness, numbering, columns), behind one function, parse_pdf, that can be swapped for a better parser later. GROBID is deferred because it needs an extra service.",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "D-015",
+      "title": "Passage text is cleaned, the source stays reachable",
+      "detail": "Hyphenated line ends are joined and lines are merged into paragraphs. Every passage keeps its page and its position (bbox), so the original is always one step away. Known limit: a real hyphen at a line end, as in self-attention, can be removed.",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "D-016",
+      "title": "Processing again replaces sections and chunks",
+      "detail": "Sections and passages get new ids when a paper is processed again. Notes and highlights built later must anchor to page and position, never to passage ids, so parser improvements cannot break saved notes.",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "D-017",
+      "title": "Processing runs in the background",
+      "detail": "Upload returns at once and processing_status shows pending. A run interrupted by a restart is marked failed and is re-run on request. Papers from before this update are picked up with POST /papers/process-all.",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "D-018",
+      "title": "Heading level comes from print size",
+      "detail": "A heading's level is its rank by print size (biggest is level 1, capped at 3). Numbering can only push a heading deeper, never higher, so a small numbered list item such as 1. Chunking stays below the larger heading above it. Abstract, References, Bibliography, Acknowledgements and Appendix are always level 1. Lines that start with a bullet are never headings.",
+      "date": "2026-12-20"
     }
   ],
   "updates": [
@@ -98,6 +141,27 @@
           "text": "Setup, 39 tests, schema 2, /docs fine. Upload, search, delete not tried by hand"
         }
       ]
+    },
+    {
+      "id": "003",
+      "title": "Dissection foundation",
+      "delivered": "2026-12-19T01:31+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": [
+        {
+          "at": "2026-12-20T04:45+06:00",
+          "text": "Real test on a 42-page roadmap PDF: sections and pages were right, but numbered list items came out as level 1 and bullet lines were treated as headings. Fixed in 004."
+        }
+      ]
+    },
+    {
+      "id": "004",
+      "title": "Parser tuning",
+      "delivered": "2026-12-20T04:45+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
     }
   ],
   "activity": [
@@ -160,6 +224,46 @@
     {
       "at": "2026-12-18T20:26+06:00",
       "text": "Update 002 tested: partial (Setup, 39 tests, schema 2, /docs fine. Upload, search, delete not tried by hand)"
+    },
+    {
+      "at": "2026-12-19T01:31+06:00",
+      "text": "Decision D-012: Git history belongs to the owner only"
+    },
+    {
+      "at": "2026-12-19T01:31+06:00",
+      "text": "Decision D-013: The project doc is the home of decisions, features and plans"
+    },
+    {
+      "at": "2026-12-19T01:31+06:00",
+      "text": "Decision D-014: Layout rules instead of GROBID for now"
+    },
+    {
+      "at": "2026-12-19T01:31+06:00",
+      "text": "Decision D-015: Passage text is cleaned, the source stays reachable"
+    },
+    {
+      "at": "2026-12-19T01:31+06:00",
+      "text": "Decision D-016: Processing again replaces sections and chunks"
+    },
+    {
+      "at": "2026-12-19T01:31+06:00",
+      "text": "Decision D-017: Processing runs in the background"
+    },
+    {
+      "at": "2026-12-19T01:31+06:00",
+      "text": "Update 003 delivered: Dissection foundation"
+    },
+    {
+      "at": "2026-12-20T04:45+06:00",
+      "text": "Decision D-018: Heading level comes from print size"
+    },
+    {
+      "at": "2026-12-20T04:45+06:00",
+      "text": "Feedback on update 003: Real test on a 42-page roadmap PDF: sections and pages were right, but numbered list items came out as level 1 and bullet lines were treated as headings. Fixed in 004."
+    },
+    {
+      "at": "2026-12-20T04:45+06:00",
+      "text": "Update 004 delivered: Parser tuning"
     }
   ]
 }

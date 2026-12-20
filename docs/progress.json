@@ -249,6 +249,14 @@
       "tested_on": null,
       "result": null,
       "feedback": []
+    },
+    {
+      "id": "011",
+      "title": "Updates tracker: UPDATES.md lists applied and not applied updates",
+      "delivered": "2026-12-20T20:25+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
     }
   ],
   "activity": [
@@ -403,6 +411,10 @@
     {
       "at": "2026-12-20T20:22+06:00",
       "text": "Update 010 delivered: Fix: hero cards keep their tilt while floating"
+    },
+    {
+      "at": "2026-12-20T20:25+06:00",
+      "text": "Update 011 delivered: Updates tracker: UPDATES.md lists applied and not applied updates"
     }
   ]
 }

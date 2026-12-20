@@ -1,0 +1,13 @@
+[
+  {"id": "001", "title": "Project foundation", "what": "FastAPI app, SQLite with ordered migrations, health check, Python environment setup, progress log, CI"},
+  {"id": "002", "title": "Paper library", "what": "PDF upload with duplicate detection, list and search, edit details, delete, open the original"},
+  {"id": "003", "title": "Dissection foundation", "what": "Each paper split into sections and passages linked to their page"},
+  {"id": "004", "title": "Parser tuning", "what": "Heading levels by print size, bullet lines are not headings, re-process finished papers"},
+  {"id": "005", "title": "Readable README", "what": "Root README as readable content only"},
+  {"id": "006", "title": "Home page (React and TypeScript)", "what": "The home page and reader, served by the app at /"},
+  {"id": "007", "title": "Home page fits the screen", "what": "Page scales with the window like the design; full background image"},
+  {"id": "008", "title": "Floating hero cards", "what": "Hero cards drift and turn green on hover"},
+  {"id": "009", "title": "Highlights and notes", "what": "Highlight passages, add notes, Notes tab, saved locally"},
+  {"id": "010", "title": "Fix hero card tilt", "what": "Hero cards keep their tilt while floating"},
+  {"id": "011", "title": "Updates tracker", "what": "This file: which updates are applied and which are not"}
+]

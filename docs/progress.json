@@ -131,6 +131,12 @@
       "title": "Home page shows only real numbers",
       "detail": "Stats on the home page come from the local database. Community posts are labelled Preview and Key Ideas, Notes and the assistant are disabled until they exist.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "D-022",
+      "title": "Home page scales like the design",
+      "detail": "Sizes use rem and the root size follows the window width, so the page keeps the mockup's proportions on any screen. The full background image runs down the whole page instead of a fixed crop.",
+      "date": "2026-12-20"
     }
   ],
   "updates": [
@@ -202,6 +208,14 @@
       "id": "006",
       "title": "Home page in React and TypeScript, served at /",
       "delivered": "2026-12-20T13:22+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
+    },
+    {
+      "id": "007",
+      "title": "Home page scales with the screen and uses the full background image",
+      "delivered": "2026-12-20T13:29+06:00",
       "tested_on": null,
       "result": null,
       "feedback": []
@@ -335,6 +349,14 @@
     {
       "at": "2026-12-20T13:22+06:00",
       "text": "Decision D-021: Home page shows only real numbers"
+    },
+    {
+      "at": "2026-12-20T13:29+06:00",
+      "text": "Update 007 delivered: Home page scales with the screen and uses the full background image"
+    },
+    {
+      "at": "2026-12-20T13:29+06:00",
+      "text": "Decision D-022: Home page scales like the design"
     }
   ]
 }

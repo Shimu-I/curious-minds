@@ -4,10 +4,10 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Summary
 
-- Updates delivered: **5**
+- Updates delivered: **6**
 - Updates tested: **4** (pass 1, partial 3, fail 0)
 - Updates with feedback: **4**
-- Awaiting your test: #005
+- Awaiting your test: #005, #006
 
 ## References
 
@@ -24,6 +24,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 | 003 | Dissection foundation | 2026-12-19T01:31+06:00 | 2026-12-20T04:50+06:00 | partial | 2 |
 | 004 | Parser tuning | 2026-12-20T04:45+06:00 | 2026-12-20T04:50+06:00 | partial | 1 |
 | 005 | Readable README | 2026-12-20T04:55+06:00 | not yet | - | 0 |
+| 006 | Home page in React and TypeScript, served at / | 2026-12-20T13:22+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -45,6 +46,9 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - **D-016 Processing again replaces sections and chunks** (2026-12-19). Sections and passages get new ids when a paper is processed again. Notes and highlights built later must anchor to page and position, never to passage ids, so parser improvements cannot break saved notes.
 - **D-017 Processing runs in the background** (2026-12-19). Upload returns at once and processing_status shows pending. A run interrupted by a restart is marked failed and is re-run on request. Papers from before this update are picked up with POST /papers/process-all.
 - **D-018 Heading level comes from print size** (2026-12-20). A heading's level is its rank by print size (biggest is level 1, capped at 3). Numbering can only push a heading deeper, never higher, so a small numbered list item such as 1. Chunking stays below the larger heading above it. Abstract, References, Bibliography, Acknowledgements and Appendix are always level 1. Lines that start with a bullet are never headings.
+- **D-019 Speed and smoothness are requirements** (2026-12-20). Every feature must be fast and smooth; targets are in section 22 of the project doc and each update reports measured numbers.
+- **D-020 Frontend is React and TypeScript** (2026-12-20). The web app is a Vite, React 18 and TypeScript project in frontend/. The built files are served by the backend at / so there is one program to run. Fonts and images are bundled, so the page makes no outside requests.
+- **D-021 Home page shows only real numbers** (2026-12-20). Stats on the home page come from the local database. Community posts are labelled Preview and Key Ideas, Notes and the assistant are disabled until they exist.
 
 ## Feedback
 
@@ -84,3 +88,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - 2026-12-20T04:50+06:00  Update 003 tested: partial (74 tests pass. Real guide PDF: levels and bullets wrong, fixed in 004)
 - 2026-12-20T04:50+06:00  Update 004 tested: partial (74 tests pass on my machine. Outline on the guide PDF not rechecked yet)
 - 2026-12-20T04:55+06:00  Update 005 delivered: Readable README
+- 2026-12-20T13:18+06:00  Decision D-019: Speed and smoothness are requirements
+- 2026-12-20T13:22+06:00  Update 006 delivered: Home page in React and TypeScript, served at /
+- 2026-12-20T13:22+06:00  Decision D-020: Frontend is React and TypeScript
+- 2026-12-20T13:22+06:00  Decision D-021: Home page shows only real numbers

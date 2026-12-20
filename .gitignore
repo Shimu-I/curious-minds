@@ -27,3 +27,5 @@ twcm-git-history.sh
 # Design reference file
 design-references/
 images/
+frontend/node_modules/
+frontend/dist/

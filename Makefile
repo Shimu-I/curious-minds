@@ -1,4 +1,4 @@
-.PHONY: setup run test lint fmt log
+.PHONY: setup run test lint fmt log web web-dev web-test
 
 setup:
 	bash scripts/setup_env.sh
@@ -17,3 +17,12 @@ fmt:
 
 log:
 	python3 scripts/twcm_log.py show
+
+web:
+	cd frontend && npm ci && npm run build
+
+web-dev:
+	cd frontend && npm run dev
+
+web-test:
+	cd frontend && npm run typecheck && npm test

@@ -1,4 +1,4 @@
-.PHONY: setup run test lint fmt log web web-dev web-test updates
+.PHONY: setup run test lint fmt log web web-dev web-test updates backup backups restore export
 
 setup:
 	bash scripts/setup_env.sh
@@ -29,3 +29,15 @@ web-test:
 
 updates:
 	python3 scripts/updates_status.py
+
+backup:
+	.venv/bin/python scripts/data_tools.py backup
+
+backups:
+	.venv/bin/python scripts/data_tools.py list
+
+restore:
+	.venv/bin/python scripts/data_tools.py restore $(FILE)
+
+export:
+	.venv/bin/python scripts/data_tools.py export

@@ -4,10 +4,10 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Summary
 
-- Updates delivered: **11**
+- Updates delivered: **12**
 - Updates tested: **4** (pass 1, partial 3, fail 0)
 - Updates with feedback: **4**
-- Awaiting your test: #005, #006, #007, #008, #009, #010, #011
+- Awaiting your test: #005, #006, #007, #008, #009, #010, #011, #012
 
 ## References
 
@@ -30,6 +30,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 | 009 | Highlights and notes on passages, saved on this computer | 2026-12-20T13:51+06:00 | not yet | - | 0 |
 | 010 | Fix: hero cards keep their tilt while floating | 2026-12-20T20:22+06:00 | not yet | - | 0 |
 | 011 | Updates tracker: UPDATES.md lists applied and not applied updates | 2026-12-20T20:25+06:00 | not yet | - | 0 |
+| 012 | Data safety: database check at start, daily backups, restore, full export | 2026-12-20T20:36+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -56,6 +57,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - **D-021 Home page shows only real numbers** (2026-12-20). Stats on the home page come from the local database. Community posts are labelled Preview and Key Ideas, Notes and the assistant are disabled until they exist.
 - **D-022 Home page scales like the design** (2026-12-20). Sizes use rem and the root size follows the window width, so the page keeps the mockup's proportions on any screen. The full background image runs down the whole page instead of a fixed crop.
 - **D-023 Notes keep their quote and page** (2026-12-20). Each highlight or note stores the quoted text and page as well as the passage id, so it survives a re-split of the paper. One highlight per passage; notes can be edited and removed.
+- **D-024 SQLite stays, with backups and a check** (2026-12-20). One local SQLite file is right for one reader over many years. It is checked at every start, backed up daily and before any upgrade, and everything can be exported as plain files.
 
 ## Feedback
 
@@ -106,3 +108,5 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - 2026-12-20T13:51+06:00  Decision D-023: Notes keep their quote and page
 - 2026-12-20T20:22+06:00  Update 010 delivered: Fix: hero cards keep their tilt while floating
 - 2026-12-20T20:25+06:00  Update 011 delivered: Updates tracker: UPDATES.md lists applied and not applied updates
+- 2026-12-20T20:36+06:00  Update 012 delivered: Data safety: database check at start, daily backups, restore, full export
+- 2026-12-20T20:36+06:00  Decision D-024: SQLite stays, with backups and a check

@@ -9,5 +9,6 @@
   {"id": "008", "title": "Floating hero cards", "what": "Hero cards drift and turn green on hover"},
   {"id": "009", "title": "Highlights and notes", "what": "Highlight passages, add notes, Notes tab, saved locally"},
   {"id": "010", "title": "Fix hero card tilt", "what": "Hero cards keep their tilt while floating"},
-  {"id": "011", "title": "Updates tracker", "what": "This file: which updates are applied and which are not"}
+  {"id": "011", "title": "Updates tracker", "what": "This file: which updates are applied and which are not"},
+  {"id": "012", "title": "Data safety", "what": "Database check at start, daily backups, restore, and a full export"}
 ]

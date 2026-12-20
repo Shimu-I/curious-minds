@@ -17,6 +17,10 @@ class Settings:
         return self.data_dir / "database" / "twcm.db"
 
     @property
+    def backups_dir(self) -> Path:
+        return self.data_dir / "backups"
+
+    @property
     def papers_dir(self) -> Path:
         return self.data_dir / "papers"
 

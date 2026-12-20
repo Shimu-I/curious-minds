@@ -3,7 +3,7 @@
 Every update that was handed out, and whether it is applied in this folder.
 This file is rewritten by each update script. Do not edit it by hand.
 
-**11 applied, 0 not applied.**
+**12 applied, 0 not applied.**
 
 | Update | Status | What it does |
 | --- | --- | --- |
@@ -18,6 +18,7 @@ This file is rewritten by each update script. Do not edit it by hand.
 | 009 Highlights and notes | Applied | Highlight passages, add notes, Notes tab, saved locally |
 | 010 Fix hero card tilt | Applied | Hero cards keep their tilt while floating |
 | 011 Updates tracker | Applied | This file: which updates are applied and which are not |
+| 012 Data safety | Applied | Database check at start, daily backups, restore, and a full export |
 
 An update counts as applied when its script finished here. Merging on GitHub is separate:
 check `git log` or the pull request list for that.

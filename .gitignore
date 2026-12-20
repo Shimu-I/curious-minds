@@ -29,3 +29,5 @@ design-references/
 images/
 frontend/node_modules/
 frontend/dist/
+data/backups/
+twcm-export.zip

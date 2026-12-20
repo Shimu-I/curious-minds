@@ -1,5 +1,6 @@
 import type {
   ChunkList,
+  Note,
   Outline,
   Paper,
   PaperList,
@@ -50,5 +51,19 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ reading_status }),
     }),
+  notes: (id: string) => call<{ items: Note[] }>(`/papers/${id}/notes`),
+  addNote: (id: string, body: { kind: "highlight" | "note"; chunk_id: number; note?: string }) =>
+    call<Note>(`/papers/${id}/notes`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }),
+  editNote: (noteId: number, note: string) =>
+    call<Note>(`/notes/${noteId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ note }),
+    }),
+  deleteNote: (noteId: number) => call<void>(`/notes/${noteId}`, { method: "DELETE" }),
   fileUrl: (id: string, page?: number) => `/papers/${id}/file${page ? `#page=${page}` : ""}`,
 };

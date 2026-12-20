@@ -137,6 +137,12 @@
       "title": "Home page scales like the design",
       "detail": "Sizes use rem and the root size follows the window width, so the page keeps the mockup's proportions on any screen. The full background image runs down the whole page instead of a fixed crop.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "D-023",
+      "title": "Notes keep their quote and page",
+      "detail": "Each highlight or note stores the quoted text and page as well as the passage id, so it survives a re-split of the paper. One highlight per passage; notes can be edited and removed.",
+      "date": "2026-12-20"
     }
   ],
   "updates": [
@@ -224,6 +230,14 @@
       "id": "008",
       "title": "Hero cards float and change colour on hover",
       "delivered": "2026-12-20T13:46+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
+    },
+    {
+      "id": "009",
+      "title": "Highlights and notes on passages, saved on this computer",
+      "delivered": "2026-12-20T13:51+06:00",
       "tested_on": null,
       "result": null,
       "feedback": []
@@ -369,6 +383,14 @@
     {
       "at": "2026-12-20T13:46+06:00",
       "text": "Update 008 delivered: Hero cards float and change colour on hover"
+    },
+    {
+      "at": "2026-12-20T13:51+06:00",
+      "text": "Update 009 delivered: Highlights and notes on passages, saved on this computer"
+    },
+    {
+      "at": "2026-12-20T13:51+06:00",
+      "text": "Decision D-023: Notes keep their quote and page"
     }
   ]
 }

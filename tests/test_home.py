@@ -49,6 +49,7 @@ def test_summary_counts_real_data(client, upload, make_pdf):
         "papers": 0,
         "sections": 0,
         "passages": 0,
+        "notes": 0,
         "reading": {"unread": 0, "reading": 0, "understood": 0, "revisit": 0},
     }
     paper = upload(make_pdf(body="Summary test")).json()

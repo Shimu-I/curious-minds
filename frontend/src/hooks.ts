@@ -27,6 +27,7 @@ const EMPTY: Summary = {
   papers: 0,
   sections: 0,
   passages: 0,
+  notes: 0,
   reading: { unread: 0, reading: 0, understood: 0, revisit: 0 },
 };
 

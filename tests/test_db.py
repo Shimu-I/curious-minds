@@ -27,6 +27,7 @@ def test_each_migration_recorded_once(tmp_path):
         "paper_processing",
         "paper_sections",
         "document_chunks",
+        "notes",
     } <= tables
 
 

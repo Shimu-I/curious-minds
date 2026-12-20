@@ -4,10 +4,10 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Summary
 
-- Updates delivered: **6**
+- Updates delivered: **7**
 - Updates tested: **4** (pass 1, partial 3, fail 0)
 - Updates with feedback: **4**
-- Awaiting your test: #005, #006
+- Awaiting your test: #005, #006, #007
 
 ## References
 
@@ -25,6 +25,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 | 004 | Parser tuning | 2026-12-20T04:45+06:00 | 2026-12-20T04:50+06:00 | partial | 1 |
 | 005 | Readable README | 2026-12-20T04:55+06:00 | not yet | - | 0 |
 | 006 | Home page in React and TypeScript, served at / | 2026-12-20T13:22+06:00 | not yet | - | 0 |
+| 007 | Home page scales with the screen and uses the full background image | 2026-12-20T13:29+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -49,6 +50,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - **D-019 Speed and smoothness are requirements** (2026-12-20). Every feature must be fast and smooth; targets are in section 22 of the project doc and each update reports measured numbers.
 - **D-020 Frontend is React and TypeScript** (2026-12-20). The web app is a Vite, React 18 and TypeScript project in frontend/. The built files are served by the backend at / so there is one program to run. Fonts and images are bundled, so the page makes no outside requests.
 - **D-021 Home page shows only real numbers** (2026-12-20). Stats on the home page come from the local database. Community posts are labelled Preview and Key Ideas, Notes and the assistant are disabled until they exist.
+- **D-022 Home page scales like the design** (2026-12-20). Sizes use rem and the root size follows the window width, so the page keeps the mockup's proportions on any screen. The full background image runs down the whole page instead of a fixed crop.
 
 ## Feedback
 
@@ -92,3 +94,5 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - 2026-12-20T13:22+06:00  Update 006 delivered: Home page in React and TypeScript, served at /
 - 2026-12-20T13:22+06:00  Decision D-020: Frontend is React and TypeScript
 - 2026-12-20T13:22+06:00  Decision D-021: Home page shows only real numbers
+- 2026-12-20T13:29+06:00  Update 007 delivered: Home page scales with the screen and uses the full background image
+- 2026-12-20T13:29+06:00  Decision D-022: Home page scales like the design

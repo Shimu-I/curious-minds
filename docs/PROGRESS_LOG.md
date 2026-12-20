@@ -4,10 +4,10 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Summary
 
-- Updates delivered: **9**
+- Updates delivered: **10**
 - Updates tested: **4** (pass 1, partial 3, fail 0)
 - Updates with feedback: **4**
-- Awaiting your test: #005, #006, #007, #008, #009
+- Awaiting your test: #005, #006, #007, #008, #009, #010
 
 ## References
 
@@ -28,6 +28,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 | 007 | Home page scales with the screen and uses the full background image | 2026-12-20T13:29+06:00 | not yet | - | 0 |
 | 008 | Hero cards float and change colour on hover | 2026-12-20T13:46+06:00 | not yet | - | 0 |
 | 009 | Highlights and notes on passages, saved on this computer | 2026-12-20T13:51+06:00 | not yet | - | 0 |
+| 010 | Fix: hero cards keep their tilt while floating | 2026-12-20T20:22+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -102,3 +103,4 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - 2026-12-20T13:46+06:00  Update 008 delivered: Hero cards float and change colour on hover
 - 2026-12-20T13:51+06:00  Update 009 delivered: Highlights and notes on passages, saved on this computer
 - 2026-12-20T13:51+06:00  Decision D-023: Notes keep their quote and page
+- 2026-12-20T20:22+06:00  Update 010 delivered: Fix: hero cards keep their tilt while floating

@@ -285,7 +285,7 @@ main, .top, .foot {
 .prog-row strong, .stat strong, .drop h3, .sheet-head h3 { font-variant-numeric: lining-nums; }
 
 /* floating cards: a slow drift, and a colour change on hover */
-.float { --r: 0deg; transform: rotate(var(--r)); animation: drift 6s ease-in-out infinite; cursor: default; transition: background 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.25s; }
+.float { transform: rotate(var(--r, 0deg)); animation: drift 6s ease-in-out infinite; cursor: default; transition: background 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.25s; }
 .f2 { animation-duration: 7s; animation-delay: -2s; }
 .f3 { animation-duration: 6.5s; animation-delay: -4s; }
 .f4 { animation-duration: 7.5s; animation-delay: -1s; }

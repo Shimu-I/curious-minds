@@ -1,4 +1,4 @@
-.PHONY: setup run test lint fmt log web web-dev web-test
+.PHONY: setup run test lint fmt log web web-dev web-test updates
 
 setup:
 	bash scripts/setup_env.sh
@@ -26,3 +26,6 @@ web-dev:
 
 web-test:
 	cd frontend && npm run typecheck && npm test
+
+updates:
+	python3 scripts/updates_status.py

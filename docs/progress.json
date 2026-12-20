@@ -219,6 +219,14 @@
       "tested_on": null,
       "result": null,
       "feedback": []
+    },
+    {
+      "id": "008",
+      "title": "Hero cards float and change colour on hover",
+      "delivered": "2026-12-20T13:46+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
     }
   ],
   "activity": [
@@ -357,6 +365,10 @@
     {
       "at": "2026-12-20T13:29+06:00",
       "text": "Decision D-022: Home page scales like the design"
+    },
+    {
+      "at": "2026-12-20T13:46+06:00",
+      "text": "Update 008 delivered: Hero cards float and change colour on hover"
     }
   ]
 }

@@ -113,6 +113,24 @@
       "title": "Heading level comes from print size",
       "detail": "A heading's level is its rank by print size (biggest is level 1, capped at 3). Numbering can only push a heading deeper, never higher, so a small numbered list item such as 1. Chunking stays below the larger heading above it. Abstract, References, Bibliography, Acknowledgements and Appendix are always level 1. Lines that start with a bullet are never headings.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "D-019",
+      "title": "Speed and smoothness are requirements",
+      "detail": "Every feature must be fast and smooth; targets are in section 22 of the project doc and each update reports measured numbers.",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "D-020",
+      "title": "Frontend is React and TypeScript",
+      "detail": "The web app is a Vite, React 18 and TypeScript project in frontend/. The built files are served by the backend at / so there is one program to run. Fonts and images are bundled, so the page makes no outside requests.",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "D-021",
+      "title": "Home page shows only real numbers",
+      "detail": "Stats on the home page come from the local database. Community posts are labelled Preview and Key Ideas, Notes and the assistant are disabled until they exist.",
+      "date": "2026-12-20"
     }
   ],
   "updates": [
@@ -176,6 +194,14 @@
       "id": "005",
       "title": "Readable README",
       "delivered": "2026-12-20T04:55+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
+    },
+    {
+      "id": "006",
+      "title": "Home page in React and TypeScript, served at /",
+      "delivered": "2026-12-20T13:22+06:00",
       "tested_on": null,
       "result": null,
       "feedback": []
@@ -293,6 +319,22 @@
     {
       "at": "2026-12-20T04:55+06:00",
       "text": "Update 005 delivered: Readable README"
+    },
+    {
+      "at": "2026-12-20T13:18+06:00",
+      "text": "Decision D-019: Speed and smoothness are requirements"
+    },
+    {
+      "at": "2026-12-20T13:22+06:00",
+      "text": "Update 006 delivered: Home page in React and TypeScript, served at /"
+    },
+    {
+      "at": "2026-12-20T13:22+06:00",
+      "text": "Decision D-020: Frontend is React and TypeScript"
+    },
+    {
+      "at": "2026-12-20T13:22+06:00",
+      "text": "Decision D-021: Home page shows only real numbers"
     }
   ]
 }

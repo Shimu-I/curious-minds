@@ -1,0 +1,386 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { DragEvent } from "react";
+import { api } from "../api";
+import type { Library } from "../hooks";
+import type {
+  Chunk,
+  Outline,
+  Paper,
+  Processing,
+  ReadingStatus,
+  Section,
+} from "../types";
+import { Icon, Leaf } from "./Icon";
+
+const STATUS_LABEL: Record<ReadingStatus, string> = {
+  unread: "Unread",
+  reading: "Reading",
+  understood: "Understood",
+  revisit: "Revisit",
+};
+
+type Tab = "overview" | "figures";
+
+interface Props {
+  library: Library;
+  notify: (message: string) => void;
+  openPicker: number; // changes each time a "Start Exploring" button asks for the file picker
+}
+
+export function Reader({ library, notify, openPicker }: Props) {
+  const { papers, summary } = library;
+  const fileIn = useRef<HTMLInputElement>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>("overview");
+  const [busy, setBusy] = useState<string | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const [processing, setProcessing] = useState<Processing | null>(null);
+  const [outline, setOutline] = useState<Outline | null>(null);
+  const [captions, setCaptions] = useState<Chunk[] | null>(null);
+  const [section, setSection] = useState<Section | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const paper: Paper | undefined = papers.find((p) => p.id === selectedId) ?? papers[0];
+  const paperId = paper?.id;
+
+  // Open the file picker when a "Start Exploring" button asks for it and there is nothing to read.
+  const lastPicker = useRef(openPicker);
+  useEffect(() => {
+    if (openPicker !== lastPicker.current) {
+      lastPicker.current = openPicker;
+      if (library.loaded && papers.length === 0) fileIn.current?.click();
+    }
+  }, [openPicker, library.loaded, papers.length]);
+
+  // Follow the selected paper until it is split into sections.
+  useEffect(() => {
+    setProcessing(null);
+    setOutline(null);
+    setCaptions(null);
+    setSection(null);
+    setLoadError(null);
+    if (!paperId) return;
+    let cancelled = false;
+    let timer: number | undefined;
+
+    const check = async () => {
+      try {
+        const state = await api.processing(paperId);
+        if (cancelled) return;
+        setProcessing(state);
+        if (state.status === "done") {
+          const o = await api.outline(paperId);
+          if (!cancelled) setOutline(o);
+        } else if (state.status === "pending" || state.status === "processing") {
+          timer = window.setTimeout(check, 700);
+        }
+      } catch (err) {
+        if (!cancelled) setLoadError(err instanceof Error ? err.message : "Could not load the paper.");
+      }
+    };
+    void check();
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [paperId]);
+
+  useEffect(() => {
+    if (tab !== "figures" || !paperId || captions) return;
+    let cancelled = false;
+    api
+      .captions(paperId)
+      .then((r) => !cancelled && setCaptions(r.items))
+      .catch((e: unknown) => !cancelled && setLoadError(e instanceof Error ? e.message : "Failed."));
+    return () => {
+      cancelled = true;
+    };
+  }, [tab, paperId, captions]);
+
+  const upload = useCallback(
+    async (file: File | undefined) => {
+      if (!file) return;
+      setBusy("Adding your paper…");
+      try {
+        const added = await api.upload(file);
+        await library.refresh();
+        setSelectedId(added.id);
+        setTab("overview");
+        notify("Paper added. Splitting it into sections now.");
+      } catch (err) {
+        notify(err instanceof Error ? err.message : "Could not add that file.");
+      } finally {
+        setBusy(null);
+        if (fileIn.current) fileIn.current.value = "";
+      }
+    },
+    [library, notify],
+  );
+
+  const openSection = async (id: number) => {
+    if (!paperId) return;
+    try {
+      setSection(await api.section(paperId, id));
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Could not open that section.");
+    }
+  };
+
+  const changeStatus = async (value: ReadingStatus) => {
+    if (!paperId) return;
+    try {
+      await api.setStatus(paperId, value);
+      await library.refresh();
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Could not save that.");
+    }
+  };
+
+  const onDrop = (e: DragEvent) => {
+    e.preventDefault();
+    setDragging(false);
+    void upload(e.dataTransfer.files[0]);
+  };
+
+  const total = summary.papers;
+  const pct = total ? Math.round((summary.reading.understood / total) * 100) : 0;
+
+  return (
+    <div className="window" id="win">
+      <div className="win-bar" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className="win-body">
+        <aside className="side" aria-label="Workspace">
+          <div className="side-brand">
+            <Leaf className="leaf" />
+            <b>TWCM</b>
+          </div>
+          <ul>
+            <li className="on">
+              <Icon name="book" />
+              Notebook
+            </li>
+            <li className="soon" title="Coming later">
+              <Icon name="graph" />
+              Connections
+            </li>
+            <li className="soon" title="Coming later">
+              <Icon name="people" />
+              Community
+            </li>
+            <li className="soon" title="Coming later">
+              <Icon name="grid" />
+              Dashboard
+            </li>
+          </ul>
+          <div className="progress" aria-live="polite">
+            <small>Reading Progress</small>
+            <div className="prog-row">
+              <strong>{pct}%</strong>
+              <span className="donut" style={{ ["--p" as string]: pct }} role="img" aria-label={`${pct} percent of papers understood`} />
+            </div>
+            <small>Papers marked understood</small>
+          </div>
+        </aside>
+
+        <section className="doc" aria-label="Paper reader">
+          <div className="doc-top">
+            <label className="pick">
+              <span className="sr">Choose a paper</span>
+              <select
+                value={paper?.id ?? ""}
+                onChange={(e) => {
+                  setSelectedId(e.target.value);
+                  setTab("overview");
+                }}
+                disabled={papers.length === 0}
+              >
+                {papers.length === 0 && <option value="">No papers yet</option>}
+                {papers.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button className="add" type="button" onClick={() => fileIn.current?.click()} disabled={busy !== null}>
+              <Icon name="plus" /> Add paper
+            </button>
+            <input
+              ref={fileIn}
+              type="file"
+              accept="application/pdf,.pdf"
+              hidden
+              onChange={(e) => void upload(e.target.files?.[0])}
+              aria-label="Choose a PDF"
+            />
+          </div>
+
+          <div
+            className={`sheet${dragging ? " drag" : ""}`}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={onDrop}
+          >
+            {busy && <p className="state" role="status">{busy}</p>}
+            {!busy && !paper && (
+              <div className="drop">
+                <Icon name="doc" />
+                <h3>Add your first paper</h3>
+                <p>Drop a PDF here or choose one. It stays on this computer and is split into sections you can jump between.</p>
+                <button className="btn solid small" type="button" onClick={() => fileIn.current?.click()}>
+                  Choose a PDF
+                </button>
+              </div>
+            )}
+            {!busy && paper && (
+              <PaperView
+                paper={paper}
+                tab={tab}
+                setTab={(t) => {
+                  setTab(t);
+                  setSection(null);
+                }}
+                processing={processing}
+                outline={outline}
+                captions={captions}
+                section={section}
+                error={loadError}
+                onOpenSection={openSection}
+                onBack={() => setSection(null)}
+                onStatus={changeStatus}
+              />
+            )}
+          </div>
+        </section>
+
+        <aside className="assist" aria-label="Research assistant">
+          <h3>
+            <Icon name="spark" />
+            Research Assistant
+          </h3>
+          <p className="bubble q">Explain this section in simple terms.</p>
+          <p className="bubble a">
+            Answers drawn only from your paper arrive in a later update, running on your own computer.
+          </p>
+          <div className="ask">
+            <input type="text" placeholder="Ask a question…" disabled aria-label="Ask a question (coming later)" />
+            <button type="button" disabled aria-label="Send">
+              <Icon name="send" />
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+interface ViewProps {
+  paper: Paper;
+  tab: Tab;
+  setTab: (t: Tab) => void;
+  processing: Processing | null;
+  outline: Outline | null;
+  captions: Chunk[] | null;
+  section: Section | null;
+  error: string | null;
+  onOpenSection: (id: number) => void;
+  onBack: () => void;
+  onStatus: (s: ReadingStatus) => void;
+}
+
+function PaperView(p: ViewProps) {
+  const { paper, processing, outline } = p;
+  const working = !processing || processing.status === "pending" || processing.status === "processing";
+  return (
+    <>
+      <div className="sheet-head">
+        <h3>{paper.title}</h3>
+        <label className="status">
+          <span className="sr">Reading status</span>
+          <select value={paper.reading_status} onChange={(e) => p.onStatus(e.target.value as ReadingStatus)}>
+            {(Object.keys(STATUS_LABEL) as ReadingStatus[]).map((s) => (
+              <option key={s} value={s}>
+                {STATUS_LABEL[s]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="tabs" role="tablist" aria-label="Paper views">
+        <button role="tab" aria-selected={p.tab === "overview"} className={p.tab === "overview" ? "on" : ""} onClick={() => p.setTab("overview")}>
+          Overview
+        </button>
+        <button role="tab" disabled title="Coming later">Key Ideas</button>
+        <button role="tab" aria-selected={p.tab === "figures"} className={p.tab === "figures" ? "on" : ""} onClick={() => p.setTab("figures")}>
+          Figures
+        </button>
+        <button role="tab" disabled title="Coming later">Notes</button>
+      </div>
+
+      <div className="sheet-body">
+        {p.error && <p className="state err" role="alert">{p.error}</p>}
+        {!p.error && working && <p className="state" role="status">Splitting the paper into sections…</p>}
+        {!p.error && processing?.status === "failed" && (
+          <p className="state err" role="alert">{processing.error ?? "This paper could not be split into sections."}</p>
+        )}
+        {!p.error && outline && p.tab === "overview" && !p.section && (
+          <>
+            <p className="meta">
+              {paper.page_count} pages, {outline.sections.length} sections
+            </p>
+            {outline.warnings.length > 0 && (
+              <p className="note">Some parts may be incomplete: {outline.warnings.join(", ").replace(/_/g, " ")}.</p>
+            )}
+            <ol className="outline">
+              {outline.sections.map((s) => (
+                <li key={s.id} style={{ paddingLeft: `${(Math.min(s.level, 3) - 1) * 14}px` }}>
+                  <button type="button" onClick={() => p.onOpenSection(s.id)}>
+                    <span className="t">{s.title}</span>
+                    <span className="pg">p. {s.page_start}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+        {!p.error && p.section && p.tab === "overview" && (
+          <div className="section-view">
+            <button className="back" type="button" onClick={p.onBack}>
+              Back to outline
+            </button>
+            <h4>{p.section.title}</h4>
+            {p.section.chunks.length === 0 && <p className="meta">This section has no passages.</p>}
+            {p.section.chunks.map((c) => (
+              <Passage key={c.id} chunk={c} paperId={paper.id} />
+            ))}
+          </div>
+        )}
+        {!p.error && outline && p.tab === "figures" && (
+          <div className="section-view">
+            {p.captions === null && <p className="state" role="status">Loading figures…</p>}
+            {p.captions?.length === 0 && <p className="meta">No figure or table captions were found in this paper.</p>}
+            {p.captions?.map((c) => <Passage key={c.id} chunk={c} paperId={paper.id} />)}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+function Passage({ chunk, paperId }: { chunk: Chunk; paperId: string }) {
+  return (
+    <p className={`passage ${chunk.kind}`}>
+      {chunk.content}{" "}
+      <a href={api.fileUrl(paperId, chunk.page)} target="_blank" rel="noreferrer">
+        page {chunk.page}
+      </a>
+    </p>
+  );
+}

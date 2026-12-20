@@ -61,10 +61,20 @@ export interface ChunkList {
   total: number;
 }
 
+export interface Note {
+  id: number;
+  chunk_id: number | null;
+  kind: "highlight" | "note";
+  page: number;
+  quote: string;
+  note: string;
+}
+
 export interface Summary {
   papers: number;
   sections: number;
   passages: number;
+  notes: number;
   reading: Record<ReadingStatus, number>;
 }
 

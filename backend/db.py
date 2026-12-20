@@ -87,6 +87,26 @@ MIGRATIONS = [
         CREATE INDEX idx_chunks_page ON document_chunks (paper_id, page);
         """,
     ),
+    (
+        4,
+        "notes",
+        """
+        CREATE TABLE notes (
+            id         INTEGER PRIMARY KEY AUTOINCREMENT,
+            paper_id   TEXT NOT NULL REFERENCES papers (id) ON DELETE CASCADE,
+            chunk_id   INTEGER REFERENCES document_chunks (id) ON DELETE SET NULL,
+            kind       TEXT NOT NULL CHECK (kind IN ('highlight', 'note')),
+            page       INTEGER NOT NULL,
+            quote      TEXT NOT NULL,
+            note       TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        );
+        CREATE INDEX idx_notes_paper ON notes (paper_id, page);
+        CREATE UNIQUE INDEX idx_one_highlight_per_passage
+            ON notes (chunk_id) WHERE kind = 'highlight' AND chunk_id IS NOT NULL;
+        """,
+    ),
 ]
 
 

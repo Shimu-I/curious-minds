@@ -5,7 +5,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend import __version__
-from backend.api import health, papers, structure, summary
+from backend.api import health, notes, papers, structure, summary
 from backend.config import FRONTEND_DIR, get_settings
 from backend.db import init_db
 from backend.documents import processing
@@ -44,6 +44,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(structure.router)  # first, so /papers/process-all is never read as an id
     app.include_router(papers.router)
+    app.include_router(notes.router)
     app.include_router(summary.router)
     if (FRONTEND_DIR / "index.html").is_file():
         # Last, so every API route above wins. Serves the home page and its files.

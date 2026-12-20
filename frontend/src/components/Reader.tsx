@@ -4,6 +4,7 @@ import { api } from "../api";
 import type { Library } from "../hooks";
 import type {
   Chunk,
+  Note,
   Outline,
   Paper,
   Processing,
@@ -19,7 +20,15 @@ const STATUS_LABEL: Record<ReadingStatus, string> = {
   revisit: "Revisit",
 };
 
-type Tab = "overview" | "figures";
+type Tab = "overview" | "figures" | "notes";
+
+export interface NoteActions {
+  notes: Note[];
+  toggleHighlight: (chunk: Chunk) => void;
+  addNote: (chunk: Chunk, text: string) => Promise<boolean>;
+  editNote: (id: number, text: string) => Promise<boolean>;
+  removeNote: (id: number) => void;
+}
 
 interface Props {
   library: Library;
@@ -39,6 +48,7 @@ export function Reader({ library, notify, openPicker }: Props) {
   const [captions, setCaptions] = useState<Chunk[] | null>(null);
   const [section, setSection] = useState<Section | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [notes, setNotes] = useState<Note[]>([]);
 
   const paper: Paper | undefined = papers.find((p) => p.id === selectedId) ?? papers[0];
   const paperId = paper?.id;
@@ -84,6 +94,67 @@ export function Reader({ library, notify, openPicker }: Props) {
       window.clearTimeout(timer);
     };
   }, [paperId]);
+
+  useEffect(() => {
+    setNotes([]);
+    if (!paperId) return;
+    let cancelled = false;
+    api
+      .notes(paperId)
+      .then((r) => !cancelled && setNotes(r.items))
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [paperId]);
+
+  const noteActions: NoteActions = {
+    notes,
+    toggleHighlight: async (chunk) => {
+      if (!paperId) return;
+      try {
+        const existing = notes.find((n) => n.kind === "highlight" && n.chunk_id === chunk.id);
+        if (existing) {
+          await api.deleteNote(existing.id);
+          setNotes((all) => all.filter((n) => n.id !== existing.id));
+        } else {
+          const added = await api.addNote(paperId, { kind: "highlight", chunk_id: chunk.id });
+          setNotes((all) => [...all, added]);
+        }
+      } catch (err) {
+        notify(err instanceof Error ? err.message : "Could not save that.");
+      }
+    },
+    addNote: async (chunk, text) => {
+      if (!paperId) return false;
+      try {
+        const added = await api.addNote(paperId, { kind: "note", chunk_id: chunk.id, note: text });
+        setNotes((all) => [...all, added]);
+        return true;
+      } catch (err) {
+        notify(err instanceof Error ? err.message : "Could not save that.");
+        return false;
+      }
+    },
+    editNote: async (id, text) => {
+      try {
+        const saved = await api.editNote(id, text);
+        setNotes((all) => all.map((n) => (n.id === id ? saved : n)));
+        return true;
+      } catch (err) {
+        notify(err instanceof Error ? err.message : "Could not save that.");
+        return false;
+      }
+    },
+    removeNote: async (id) => {
+      try {
+        await api.deleteNote(id);
+        setNotes((all) => all.filter((n) => n.id !== id));
+      } catch (err) {
+        notify(err instanceof Error ? err.message : "Could not remove that.");
+      }
+    },
+  };
 
   useEffect(() => {
     if (tab !== "figures" || !paperId || captions) return;
@@ -255,6 +326,7 @@ export function Reader({ library, notify, openPicker }: Props) {
                 onOpenSection={openSection}
                 onBack={() => setSection(null)}
                 onStatus={changeStatus}
+                noteActions={noteActions}
               />
             )}
           </div>
@@ -293,6 +365,7 @@ interface ViewProps {
   onOpenSection: (id: number) => void;
   onBack: () => void;
   onStatus: (s: ReadingStatus) => void;
+  noteActions: NoteActions;
 }
 
 function PaperView(p: ViewProps) {
@@ -321,7 +394,9 @@ function PaperView(p: ViewProps) {
         <button role="tab" aria-selected={p.tab === "figures"} className={p.tab === "figures" ? "on" : ""} onClick={() => p.setTab("figures")}>
           Figures
         </button>
-        <button role="tab" disabled title="Coming later">Notes</button>
+        <button role="tab" aria-selected={p.tab === "notes"} className={p.tab === "notes" ? "on" : ""} onClick={() => p.setTab("notes")}>
+          Notes{p.noteActions.notes.length > 0 ? ` (${p.noteActions.notes.length})` : ""}
+        </button>
       </div>
 
       <div className="sheet-body">
@@ -358,15 +433,16 @@ function PaperView(p: ViewProps) {
             <h4>{p.section.title}</h4>
             {p.section.chunks.length === 0 && <p className="meta">This section has no passages.</p>}
             {p.section.chunks.map((c) => (
-              <Passage key={c.id} chunk={c} paperId={paper.id} />
+              <Passage key={c.id} chunk={c} paperId={paper.id} actions={p.noteActions} />
             ))}
           </div>
         )}
+        {!p.error && outline && p.tab === "notes" && <NotesTab paperId={paper.id} actions={p.noteActions} />}
         {!p.error && outline && p.tab === "figures" && (
           <div className="section-view">
             {p.captions === null && <p className="state" role="status">Loading figures…</p>}
             {p.captions?.length === 0 && <p className="meta">No figure or table captions were found in this paper.</p>}
-            {p.captions?.map((c) => <Passage key={c.id} chunk={c} paperId={paper.id} />)}
+            {p.captions?.map((c) => <Passage key={c.id} chunk={c} paperId={paper.id} actions={p.noteActions} />)}
           </div>
         )}
       </div>
@@ -374,13 +450,105 @@ function PaperView(p: ViewProps) {
   );
 }
 
-function Passage({ chunk, paperId }: { chunk: Chunk; paperId: string }) {
+function NotesTab({ paperId, actions }: { paperId: string; actions: NoteActions }) {
+  if (actions.notes.length === 0) {
+    return (
+      <p className="meta">
+        Nothing saved yet. Open a section, then highlight a passage or add a note. Everything stays on this computer.
+      </p>
+    );
+  }
   return (
-    <p className={`passage ${chunk.kind}`}>
-      {chunk.content}{" "}
-      <a href={api.fileUrl(paperId, chunk.page)} target="_blank" rel="noreferrer">
-        page {chunk.page}
-      </a>
-    </p>
+    <ul className="notes-list">
+      {actions.notes.map((n) => (
+        <li key={n.id}>
+          <blockquote className={n.kind === "highlight" ? "hl" : ""}>{n.quote}</blockquote>
+          {n.kind === "note" && <EditableNote note={n} actions={actions} />}
+          <div className="note-meta">
+            <a href={api.fileUrl(paperId, n.page)} target="_blank" rel="noreferrer">page {n.page}</a>
+            <span>{n.kind === "highlight" ? "Highlight" : "Note"}</span>
+            <button type="button" onClick={() => actions.removeNote(n.id)}>Remove</button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function EditableNote({ note, actions }: { note: Note; actions: NoteActions }) {
+  const [editing, setEditing] = useState(false);
+  const [text, setText] = useState(note.note);
+  if (!editing) {
+    return (
+      <p className="note-text">
+        {note.note}{" "}
+        <button className="link" type="button" onClick={() => { setText(note.note); setEditing(true); }}>Edit</button>
+      </p>
+    );
+  }
+  return (
+    <form
+      className="note-form"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (await actions.editNote(note.id, text)) setEditing(false);
+      }}
+    >
+      <label className="sr" htmlFor={`edit-${note.id}`}>Note text</label>
+      <textarea id={`edit-${note.id}`} value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={5000} autoFocus />
+      <div>
+        <button className="btn solid small" type="submit" disabled={!text.trim()}>Save</button>
+        <button className="link" type="button" onClick={() => setEditing(false)}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
+function Passage({ chunk, paperId, actions }: { chunk: Chunk; paperId: string; actions: NoteActions }) {
+  const [composing, setComposing] = useState(false);
+  const [text, setText] = useState("");
+  const mine = actions.notes.filter((n) => n.chunk_id === chunk.id);
+  const highlighted = mine.some((n) => n.kind === "highlight");
+  const typed = mine.filter((n) => n.kind === "note");
+  return (
+    <div className={`passage ${chunk.kind}${highlighted ? " hl" : ""}`}>
+      <p>
+        {chunk.content}{" "}
+        <a href={api.fileUrl(paperId, chunk.page)} target="_blank" rel="noreferrer">
+          page {chunk.page}
+        </a>
+      </p>
+      <div className="p-actions">
+        <button type="button" aria-pressed={highlighted} onClick={() => actions.toggleHighlight(chunk)}>
+          {highlighted ? "Remove highlight" : "Highlight"}
+        </button>
+        <button type="button" onClick={() => setComposing((v) => !v)}>Add note</button>
+      </div>
+      {typed.map((n) => (
+        <div className="own-note" key={n.id}>
+          <EditableNote note={n} actions={actions} />
+          <button className="link" type="button" onClick={() => actions.removeNote(n.id)}>Remove</button>
+        </div>
+      ))}
+      {composing && (
+        <form
+          className="note-form"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (await actions.addNote(chunk, text)) {
+              setText("");
+              setComposing(false);
+            }
+          }}
+        >
+          <label className="sr" htmlFor={`new-${chunk.id}`}>New note</label>
+          <textarea id={`new-${chunk.id}`} value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={5000} placeholder="What should you remember about this?" autoFocus />
+          <div>
+            <button className="btn solid small" type="submit" disabled={!text.trim()}>Save note</button>
+            <button className="link" type="button" onClick={() => setComposing(false)}>Cancel</button>
+          </div>
+        </form>
+      )}
+    </div>
   );
 }

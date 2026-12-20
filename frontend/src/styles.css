@@ -112,10 +112,10 @@ main, .top, .foot {
 @keyframes bob { 50% { transform: translateY(-10px); } }
 .float { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; width: 21%; aspect-ratio: 1 / 1.05; justify-content: center; text-align: center; font-size: 0.75rem; line-height: 1.25; border: 1px solid var(--line); border-radius: 1.125rem; background: var(--glass); backdrop-filter: blur(0.5rem); box-shadow: var(--shadow); }
 .float svg { width: 34%; height: auto; }
-.f1 { left: 4%; top: 4%; transform: rotate(-6deg); }
-.f2 { right: 2%; top: 8%; transform: rotate(5deg); }
-.f3 { left: 6%; bottom: 10%; transform: rotate(-4deg); width: 18%; }
-.f4 { right: 0; bottom: 16%; transform: rotate(4deg); }
+.f1 { left: 4%; top: 4%; --r: -6deg; }
+.f2 { right: 2%; top: 8%; --r: 5deg; }
+.f3 { left: 6%; bottom: 10%; --r: -4deg; width: 18%; }
+.f4 { right: 0; bottom: 16%; --r: 4deg; }
 
 /* features and reader */
 .features { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.2fr); align-items: center; gap: 1.5rem; padding-block: 2.5rem 1rem; }
@@ -283,3 +283,12 @@ main, .top, .foot {
   .window, .btn { transition: none; }
 }
 .prog-row strong, .stat strong, .drop h3, .sheet-head h3 { font-variant-numeric: lining-nums; }
+
+/* floating cards: a slow drift, and a colour change on hover */
+.float { --r: 0deg; transform: rotate(var(--r)); animation: drift 6s ease-in-out infinite; cursor: default; transition: background 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.25s; }
+.f2 { animation-duration: 7s; animation-delay: -2s; }
+.f3 { animation-duration: 6.5s; animation-delay: -4s; }
+.f4 { animation-duration: 7.5s; animation-delay: -1s; }
+@keyframes drift { 50% { transform: translateY(-0.7rem) rotate(var(--r)); } }
+.float:hover { background: color-mix(in srgb, var(--accent) 26%, transparent); border-color: var(--accent); color: var(--accent); box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--accent) 30%, transparent); }
+@media (prefers-reduced-motion: reduce) { .float { animation: none; } }

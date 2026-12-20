@@ -4,10 +4,10 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Summary
 
-- Updates delivered: **7**
+- Updates delivered: **8**
 - Updates tested: **4** (pass 1, partial 3, fail 0)
 - Updates with feedback: **4**
-- Awaiting your test: #005, #006, #007
+- Awaiting your test: #005, #006, #007, #008
 
 ## References
 
@@ -26,6 +26,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 | 005 | Readable README | 2026-12-20T04:55+06:00 | not yet | - | 0 |
 | 006 | Home page in React and TypeScript, served at / | 2026-12-20T13:22+06:00 | not yet | - | 0 |
 | 007 | Home page scales with the screen and uses the full background image | 2026-12-20T13:29+06:00 | not yet | - | 0 |
+| 008 | Hero cards float and change colour on hover | 2026-12-20T13:46+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -96,3 +97,4 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - 2026-12-20T13:22+06:00  Decision D-021: Home page shows only real numbers
 - 2026-12-20T13:29+06:00  Update 007 delivered: Home page scales with the screen and uses the full background image
 - 2026-12-20T13:29+06:00  Decision D-022: Home page scales like the design
+- 2026-12-20T13:46+06:00  Update 008 delivered: Hero cards float and change colour on hover

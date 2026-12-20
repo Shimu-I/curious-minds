@@ -8,6 +8,8 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
+from backend import safety
+
 MIGRATIONS = [
     (
         1,
@@ -121,6 +123,7 @@ def connect(db_path: Path) -> sqlite3.Connection:
 
 def init_db(db_path: Path) -> int:
     """Apply pending migrations and return the current schema version."""
+    safety.require_healthy(db_path)
     conn = connect(db_path)
     try:
         conn.execute("PRAGMA journal_mode = WAL")  # readers keep working during background writes
@@ -134,9 +137,11 @@ def init_db(db_path: Path) -> int:
             """
         )
         done = {row["version"] for row in conn.execute("SELECT version FROM schema_migrations")}
-        for version, name, sql in MIGRATIONS:
-            if version in done:
-                continue
+        pending = [m for m in MIGRATIONS if m[0] not in done]
+        if pending and done and safety.has_data(db_path):
+            # keep a copy before changing the structure of a database that holds your reading
+            safety.create_backup(db_path, safety.backups_dir_for(db_path), "before-upgrade")
+        for version, name, sql in pending:
             conn.executescript(sql)
             conn.execute(
                 "INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)",

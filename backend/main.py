@@ -1,11 +1,13 @@
-from contextlib import asynccontextmanager
+import asyncio
+import logging
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend import __version__
-from backend.api import health, notes, papers, structure, summary
+from backend import __version__, safety
+from backend.api import data, health, notes, papers, structure, summary
 from backend.config import FRONTEND_DIR, get_settings
 from backend.db import init_db
 from backend.documents import processing
@@ -20,13 +22,38 @@ NOT_BUILT = (
 )
 
 
+log = logging.getLogger("twcm")
+BACKUP_CHECK_SECONDS = 6 * 60 * 60
+
+
+async def _backup_loop() -> None:
+    """Make a daily backup of the database for as long as the app runs."""
+    settings = get_settings()
+    while True:
+        try:
+            made = await asyncio.to_thread(
+                safety.maybe_daily_backup, settings.db_path, settings.backups_dir
+            )
+            if made:
+                log.info("Database backup saved: %s", made.name)
+        except Exception:  # a failed backup must never stop the app
+            log.exception("Database backup failed")
+        await asyncio.sleep(BACKUP_CHECK_SECONDS)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings = get_settings()
     settings.papers_dir.mkdir(parents=True, exist_ok=True)
     init_db(settings.db_path)
     processing.recover_interrupted()
-    yield
+    task = asyncio.create_task(_backup_loop())
+    try:
+        yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
 
 
 def create_app() -> FastAPI:
@@ -44,6 +71,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(structure.router)  # first, so /papers/process-all is never read as an id
     app.include_router(papers.router)
+    app.include_router(data.router)
     app.include_router(notes.router)
     app.include_router(summary.router)
     if (FRONTEND_DIR / "index.html").is_file():

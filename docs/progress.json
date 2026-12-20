@@ -143,6 +143,12 @@
       "title": "Notes keep their quote and page",
       "detail": "Each highlight or note stores the quoted text and page as well as the passage id, so it survives a re-split of the paper. One highlight per passage; notes can be edited and removed.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "D-024",
+      "title": "SQLite stays, with backups and a check",
+      "detail": "One local SQLite file is right for one reader over many years. It is checked at every start, backed up daily and before any upgrade, and everything can be exported as plain files.",
+      "date": "2026-12-20"
     }
   ],
   "updates": [
@@ -254,6 +260,14 @@
       "id": "011",
       "title": "Updates tracker: UPDATES.md lists applied and not applied updates",
       "delivered": "2026-12-20T20:25+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
+    },
+    {
+      "id": "012",
+      "title": "Data safety: database check at start, daily backups, restore, full export",
+      "delivered": "2026-12-20T20:36+06:00",
       "tested_on": null,
       "result": null,
       "feedback": []
@@ -415,6 +429,14 @@
     {
       "at": "2026-12-20T20:25+06:00",
       "text": "Update 011 delivered: Updates tracker: UPDATES.md lists applied and not applied updates"
+    },
+    {
+      "at": "2026-12-20T20:36+06:00",
+      "text": "Update 012 delivered: Data safety: database check at start, daily backups, restore, full export"
+    },
+    {
+      "at": "2026-12-20T20:36+06:00",
+      "text": "Decision D-024: SQLite stays, with backups and a check"
     }
   ]
 }

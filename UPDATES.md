@@ -3,7 +3,7 @@
 Every update that was handed out, and whether it is applied in this folder.
 This file is rewritten by each update script. Do not edit it by hand.
 
-**15 applied, 0 not applied.**
+**16 applied, 0 not applied.**
 
 | Update | Status | What it does |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ This file is rewritten by each update script. Do not edit it by hand.
 | 013 Password sign-in | Applied | Optional password with a sign-in screen; set it with make password |
 | 014 Fix header buttons | Applied | Sign out and Get Started stay on one line with no grey fill |
 | 015 Notebook on its own page | Applied | Reading has its own page at #/read; back button works; the app reopens where you stopped |
+| 016 Readable notebook page | Applied | Larger, higher-contrast text on the notebook page; reading panel follows the theme |
 
 An update counts as applied when its script finished here. Merging on GitHub is separate:
 check `git log` or the pull request list for that.

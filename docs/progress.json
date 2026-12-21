@@ -306,6 +306,19 @@
       "delivered": "2026-12-21T13:56+06:00",
       "tested_on": null,
       "result": null,
+      "feedback": [
+        {
+          "at": "2026-12-21T14:06+06:00",
+          "text": "Notebook page was hard to read: pink paper, grey text, everything scaled too large. Fixed in 016 with a fixed comfortable size and a high-contrast panel that follows the theme."
+        }
+      ]
+    },
+    {
+      "id": "016",
+      "title": "Fix: readable notebook page, larger text and stronger contrast",
+      "delivered": "2026-12-21T14:06+06:00",
+      "tested_on": null,
+      "result": null,
       "feedback": []
     }
   ],
@@ -493,6 +506,14 @@
     {
       "at": "2026-12-21T13:56+06:00",
       "text": "Decision D-028: Notebook is its own page, position kept in the browser"
+    },
+    {
+      "at": "2026-12-21T14:06+06:00",
+      "text": "Update 016 delivered: Fix: readable notebook page, larger text and stronger contrast"
+    },
+    {
+      "at": "2026-12-21T14:06+06:00",
+      "text": "Feedback on update 015: Notebook page was hard to read: pink paper, grey text, everything scaled too large. Fixed in 016 with a fixed comfortable size and a high-contrast panel that follows the theme."
     }
   ]
 }

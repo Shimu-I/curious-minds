@@ -330,10 +330,7 @@ main, .top, .foot {
 .login .btn:disabled { opacity: 0.55; cursor: default; }
 
 /* notebook page and home preview */
-.work { padding-block: 0.5rem 2rem; max-width: 80rem; }
 .window.flat { transform: none; transition: none; }
-.work .win-body { min-height: 34rem; }
-.work .sheet { max-height: none; min-height: 26rem; }
 .win-body.two { grid-template-columns: 7.5rem minmax(0, 1fr); }
 .sheet.preview { gap: 0.75rem; align-items: flex-start; max-height: none; }
 .sheet.preview h3 { font: 600 1.375rem/1.15 var(--serif); }
@@ -344,3 +341,59 @@ main, .top, .foot {
 .recent .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .recent .s { color: var(--paper-muted); font-size: 0.6875rem; white-space: nowrap; }
 @media (max-width: 700px) { .win-body.two { grid-template-columns: minmax(0, 1fr); } }
+
+/* Reading page: a fixed, comfortable size and high-contrast text. The panel follows the theme. */
+html.page-read { font-size: 17px; }
+.work {
+  padding-block: 0.5rem 2rem; max-width: 74rem;
+  --paper: #0d140d; --paper-ink: #f1f5ec; --paper-muted: #bcc8b5; --link: #c9e3a4;
+  --rule: rgba(206, 232, 180, 0.25); --field: #18221a; --field-ink: #f1f5ec;
+  --hl: rgba(236, 200, 70, 0.28); --warn: #f0c674; --err: #f0a0a0;
+}
+:root[data-theme="light"] .work {
+  --paper: #ffffff; --paper-ink: #17210f; --paper-muted: #4a5642; --link: #2f5a1c;
+  --rule: #d5dccd; --field: #ffffff; --field-ink: #17210f;
+  --hl: rgba(236, 200, 70, 0.45); --warn: #7a5b12; --err: #9b2c2c;
+}
+.work .win-body { grid-template-columns: 11rem minmax(0, 1fr); min-height: 40rem; }
+.work .assist { display: none; }
+.work .side li { font-size: 0.875rem; }
+.work .progress { font-size: 0.75rem; }
+.work .pick select { font-size: 0.9375rem; padding: 0.625rem 0.875rem; }
+.work .add { font-size: 0.875rem; }
+.work .sheet { max-height: none; min-height: 28rem; padding: 1.75rem 2.25rem; background: var(--paper); color: var(--paper-ink); border: 1px solid var(--rule); }
+.work .sheet .btn.solid { background: var(--accent); color: var(--accent-ink); }
+.work .sheet-head h3 { font-size: 2.125rem; line-height: 1.1; }
+.work .sheet .status select, .work .note-form textarea { background: var(--field); color: var(--field-ink); border-color: var(--rule); }
+.work .status select { font-size: 0.875rem; }
+.work .tabs { border-bottom-color: var(--rule); font-size: 0.9375rem; gap: 1.5rem; }
+.work .tabs button { color: var(--paper-muted); }
+.work .tabs button.on { color: var(--paper-ink); border-bottom-color: var(--link); }
+.work .meta, .work .note, .work .state { font-size: 0.9375rem; }
+.work .note { color: var(--warn); }
+.work .state.err { color: var(--err); }
+.work .outline li { border-bottom: 1px solid var(--rule); }
+.work .outline button { font-size: 1.0625rem; padding: 0.6875rem 0.5rem; color: var(--paper-ink); }
+.work .outline button:hover { background: color-mix(in srgb, var(--link) 14%, transparent); }
+.work .outline .pg { font-size: 0.875rem; color: var(--paper-muted); }
+.work .back { font-size: 0.9375rem; color: var(--link); padding-bottom: 0.75rem; }
+.work .section-view h4 { font-size: 1.75rem; margin-bottom: 0.75rem; }
+.work .passage { margin-bottom: 1.25rem; max-width: 68ch; }
+.work .passage > p, .work .passage p { font-size: 1.0625rem; line-height: 1.75; }
+.work .passage.reference > p { font-size: 0.9375rem; }
+.work .passage.caption > p, .work .passage.reference > p { color: var(--paper-muted); }
+.work .passage.hl > p { background: var(--hl); }
+.work .passage a, .work .p-actions button, .work .link, .work .note-meta button, .work .note-meta a { color: var(--link); font-size: 0.875rem; }
+.work .p-actions { opacity: 0.85; }
+.work .own-note { border-left-color: var(--link); background: color-mix(in srgb, var(--link) 12%, transparent); font-size: 1rem; }
+.work .note-text { font-size: 1rem; }
+.work .note-form textarea { font-size: 1rem; }
+.work .notes-list blockquote { border-left-color: var(--rule); font-size: 0.9375rem; color: var(--paper-muted); }
+.work .notes-list blockquote.hl { background: var(--hl); border-left-color: #e0b400; }
+.work .note-meta { font-size: 0.875rem; color: var(--paper-muted); }
+@media (max-width: 700px) {
+  .work .win-body { grid-template-columns: minmax(0, 1fr); }
+  .work .sheet { padding: 1.25rem 1rem; }
+  .work .sheet-head h3 { font-size: 1.625rem; }
+}
+html.page-read .top, html.page-read .foot { max-width: 74rem; }

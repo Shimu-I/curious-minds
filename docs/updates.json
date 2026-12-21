@@ -11,5 +11,6 @@
   {"id": "010", "title": "Fix hero card tilt", "what": "Hero cards keep their tilt while floating"},
   {"id": "011", "title": "Updates tracker", "what": "This file: which updates are applied and which are not"},
   {"id": "012", "title": "Data safety", "what": "Database check at start, daily backups, restore, and a full export"},
-  {"id": "013", "title": "Password sign-in", "what": "Optional password with a sign-in screen; set it with make password"}
+  {"id": "013", "title": "Password sign-in", "what": "Optional password with a sign-in screen; set it with make password"},
+  {"id": "014", "title": "Fix header buttons", "what": "Sign out and Get Started stay on one line with no grey fill"}
 ]

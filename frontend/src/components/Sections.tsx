@@ -23,7 +23,18 @@ function StartLink({ onStart, className, children }: StartProps & { className: s
   );
 }
 
-export function Header({ theme, toggleTheme, onStart }: StartProps & { theme: Theme; toggleTheme: () => void }) {
+export function Header({
+  theme,
+  toggleTheme,
+  onStart,
+  canSignOut,
+  onSignOut,
+}: StartProps & {
+  theme: Theme;
+  toggleTheme: () => void;
+  canSignOut: boolean;
+  onSignOut: () => void;
+}) {
   return (
     <header className="top">
       <a className="brand" href="#home" aria-label="TWCM home">
@@ -43,6 +54,11 @@ export function Header({ theme, toggleTheme, onStart }: StartProps & { theme: Th
         <button className="icon-btn" type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
           <Icon name="sun" />
         </button>
+        {canSignOut && (
+          <button className="ghost-btn" type="button" onClick={onSignOut}>
+            Sign out
+          </button>
+        )}
         <StartLink className="ghost-btn" onStart={onStart}>
           Get Started <Icon name="arrow" />
         </StartLink>

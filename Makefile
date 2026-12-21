@@ -1,4 +1,4 @@
-.PHONY: setup run test lint fmt log web web-dev web-test updates backup backups restore export
+.PHONY: setup run test lint fmt log web web-dev web-test updates backup backups restore export password password-off
 
 setup:
 	bash scripts/setup_env.sh
@@ -41,3 +41,9 @@ restore:
 
 export:
 	.venv/bin/python scripts/data_tools.py export
+
+password:
+	.venv/bin/python scripts/data_tools.py password
+
+password-off:
+	.venv/bin/python scripts/data_tools.py password-off

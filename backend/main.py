@@ -6,7 +6,8 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend import __version__, safety
+from backend import __version__, auth, safety
+from backend.api import auth as auth_api
 from backend.api import data, health, notes, papers, structure, summary
 from backend.config import FRONTEND_DIR, get_settings
 from backend.db import init_db
@@ -23,6 +24,19 @@ NOT_BUILT = (
 
 
 log = logging.getLogger("twcm")
+
+# Everything that returns your data. The home page files and /health stay open, so the sign-in
+# screen can load and monitoring keeps working.
+PROTECTED = (
+    "/papers",
+    "/notes",
+    "/summary",
+    "/backups",
+    "/export",
+    "/docs",
+    "/redoc",
+    "/openapi.json",
+)
 BACKUP_CHECK_SECONDS = 6 * 60 * 60
 
 
@@ -68,6 +82,18 @@ def create_app() -> FastAPI:
     async def paper_error_handler(request: Request, exc: PaperError):
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.to_detail()})
 
+    @app.middleware("http")
+    async def require_sign_in(request: Request, call_next):
+        path = request.url.path
+        signed_in = auth.token_is_valid(request.cookies.get(auth.COOKIE))
+        if path.startswith(PROTECTED) and not signed_in:
+            return JSONResponse(
+                status_code=401,
+                content={"detail": {"code": "login_required", "message": "Please sign in."}},
+            )
+        return await call_next(request)
+
+    app.include_router(auth_api.router)
     app.include_router(health.router)
     app.include_router(structure.router)  # first, so /papers/process-all is never read as an id
     app.include_router(papers.router)

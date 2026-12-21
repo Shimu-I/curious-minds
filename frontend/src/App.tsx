@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Reader } from "./components/Reader";
 import { Community, CtaBar, FeatureText, Footer, Header, Hero, Stats } from "./components/Sections";
-import { useLibrary, useTheme } from "./hooks";
+import { Login } from "./components/Login";
+import { useAuth, useLibrary, useTheme } from "./hooks";
 
 export default function App() {
   const [theme, toggleTheme] = useTheme();
-  const library = useLibrary();
+  const auth = useAuth();
+  const library = useLibrary(auth.ready && !auth.needsLogin);
   const [toast, setToast] = useState<string | null>(null);
   const [pickerAsks, setPickerAsks] = useState(0);
   const timer = useRef<number | undefined>(undefined);
@@ -20,10 +22,20 @@ export default function App() {
 
   const start = useCallback(() => setPickerAsks((n) => n + 1), []);
 
+  if (!auth.ready) return <div className="backdrop" aria-hidden="true" />;
+  if (auth.needsLogin) {
+    return (
+      <>
+        <div className="backdrop" aria-hidden="true" />
+        <Login onLogin={auth.login} />
+      </>
+    );
+  }
+
   return (
     <>
       <div className="backdrop" aria-hidden="true" />
-      <Header theme={theme} toggleTheme={toggleTheme} onStart={start} />
+      <Header theme={theme} toggleTheme={toggleTheme} onStart={start} canSignOut={auth.canSignOut} onSignOut={auth.logout} />
       <main id="home">
         {library.offline && (
           <p className="banner" role="alert">

@@ -149,6 +149,12 @@
       "title": "SQLite stays, with backups and a check",
       "detail": "One local SQLite file is right for one reader over many years. It is checked at every start, backed up daily and before any upgrade, and everything can be exported as plain files.",
       "date": "2026-12-20"
+    },
+    {
+      "id": "D-025",
+      "title": "One password, stored as a hash",
+      "detail": "The app has one optional password. Only a salted scrypt hash is kept, in data/auth.json. Sign-in uses a signed cookie that lasts 30 days. Five wrong guesses lock sign-in for a minute. Changing the password signs everyone out. Required before the app is reachable from a phone.",
+      "date": "2026-12-21"
     }
   ],
   "updates": [
@@ -268,6 +274,14 @@
       "id": "012",
       "title": "Data safety: database check at start, daily backups, restore, full export",
       "delivered": "2026-12-20T20:36+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
+    },
+    {
+      "id": "013",
+      "title": "Password sign-in: optional password, sign-in screen, wrong-guess lockout",
+      "delivered": "2026-12-21T13:21+06:00",
       "tested_on": null,
       "result": null,
       "feedback": []
@@ -437,6 +451,14 @@
     {
       "at": "2026-12-20T20:36+06:00",
       "text": "Decision D-024: SQLite stays, with backups and a check"
+    },
+    {
+      "at": "2026-12-21T13:21+06:00",
+      "text": "Update 013 delivered: Password sign-in: optional password, sign-in screen, wrong-guess lockout"
+    },
+    {
+      "at": "2026-12-21T13:21+06:00",
+      "text": "Decision D-025: One password, stored as a hash"
     }
   ]
 }

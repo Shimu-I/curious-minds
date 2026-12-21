@@ -6,14 +6,17 @@
   make restore                put the newest backup back (stop the app first)
   make restore FILE=<name>    put a specific backup back
   make export                 write everything to twcm-export.zip in this folder
+  make password               set or change the password (needed before using a phone)
+  make password-off           remove the password
 """
+import getpass
 import shutil
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from backend import safety  # noqa: E402
+from backend import auth, safety  # noqa: E402
 from backend.config import get_settings  # noqa: E402
 from backend.db import connect  # noqa: E402
 from backend.export import build_export  # noqa: E402
@@ -47,6 +50,20 @@ def main(argv: list[str]) -> int:
             conn.close()
         shutil.move(str(temp), "twcm-export.zip")
         print("Wrote twcm-export.zip")
+    elif command == "password":
+        first = getpass.getpass("New password (at least 8 characters): ")
+        if first != getpass.getpass("Type it again: "):
+            print("The two did not match. Nothing was changed.")
+            return 1
+        try:
+            auth.set_password(first)
+        except ValueError as exc:
+            print(exc)
+            return 1
+        print("Password set. Everyone is signed out. No restart is needed.")
+    elif command == "password-off":
+        auth.remove_password()
+        print("Password removed. Anyone who can reach the app can open it.")
     else:
         print(__doc__)
         return 2

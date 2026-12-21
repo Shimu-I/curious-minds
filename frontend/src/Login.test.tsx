@@ -59,7 +59,7 @@ describe("sign in", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("That password is not right.");
     await user.type(screen.getByLabelText("Password"), "secret pass");
     await user.click(screen.getByRole("button", { name: "Sign in" }));
-    expect(await screen.findByText("Add your first paper")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Your notebook" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sign out" })).toBeInTheDocument();
   });
 
@@ -69,9 +69,8 @@ describe("sign in", () => {
     render(<App />);
     await user.type(await screen.findByLabelText("Password"), "pw pw pw pw");
     await user.click(screen.getByRole("button", { name: "Sign in" }));
-    await screen.findByText("Add your first paper");
+    await screen.findByRole("heading", { name: "Your notebook" });
     s.expire();
-    await user.click(screen.getByRole("button", { name: "Add paper" }));
     window.dispatchEvent(new Event("twcm:signed-out"));
     await waitFor(() => expect(screen.getByRole("button", { name: "Sign in" })).toBeInTheDocument());
   });

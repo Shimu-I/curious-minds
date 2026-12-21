@@ -315,3 +315,13 @@ main, .top, .foot {
 .note-meta a { color: #3d6a22; font-weight: 600; }
 .passage.caption > p { font-style: italic; color: var(--paper-muted); }
 .passage.reference > p { font-size: 0.75rem; color: var(--paper-muted); }
+
+/* sign-in */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 1.25rem; }
+.login form { width: min(100%, 22rem); display: grid; justify-items: center; gap: 0.875rem; padding: 2rem 1.75rem; border: 1px solid var(--line); border-radius: 1.5rem; background: var(--glass); backdrop-filter: blur(0.75rem); box-shadow: var(--shadow); text-align: center; }
+.login h1 { font-size: 2.2rem; letter-spacing: 0.04em; }
+.tag-small { color: var(--muted); font-size: 0.875rem; }
+.login input { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--glass-2); font-size: 1rem; }
+.login-error { color: #f0a0a0; font-size: 0.8125rem; }
+:root[data-theme="light"] .login-error { color: #9b2c2c; }
+.login .btn:disabled { opacity: 0.55; cursor: default; }

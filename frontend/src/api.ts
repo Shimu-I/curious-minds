@@ -19,6 +19,9 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new ApiError("Cannot reach TWCM. Check that the app is still running.");
   }
+  if (res.status === 401 && !path.startsWith("/auth/")) {
+    window.dispatchEvent(new Event("twcm:signed-out"));
+  }
   if (!res.ok) {
     let message = "Something went wrong. Try again.";
     try {
@@ -33,7 +36,20 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
+export interface AuthStatus {
+  enabled: boolean;
+  signed_in: boolean;
+}
+
 export const api = {
+  authStatus: () => call<AuthStatus>("/auth/status"),
+  login: (password: string) =>
+    call<AuthStatus>("/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    }),
+  logout: () => call<unknown>("/auth/logout", { method: "POST" }),
   summary: () => call<Summary>("/summary"),
   papers: () => call<PaperList>("/papers?limit=100"),
   upload(file: File): Promise<Paper> {

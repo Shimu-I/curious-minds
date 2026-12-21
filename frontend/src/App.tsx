@@ -39,6 +39,11 @@ export default function App() {
     else window.scrollTo(0, 0);
   }, [page]);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle("page-read", page === "read");
+    return () => document.documentElement.classList.remove("page-read");
+  }, [page]);
+
   if (!auth.ready) return <div className="backdrop" aria-hidden="true" />;
   if (auth.needsLogin) {
     return (

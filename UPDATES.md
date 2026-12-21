@@ -3,7 +3,7 @@
 Every update that was handed out, and whether it is applied in this folder.
 This file is rewritten by each update script. Do not edit it by hand.
 
-**13 applied, 0 not applied.**
+**14 applied, 0 not applied.**
 
 | Update | Status | What it does |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ This file is rewritten by each update script. Do not edit it by hand.
 | 011 Updates tracker | Applied | This file: which updates are applied and which are not |
 | 012 Data safety | Applied | Database check at start, daily backups, restore, and a full export |
 | 013 Password sign-in | Applied | Optional password with a sign-in screen; set it with make password |
+| 014 Fix header buttons | Applied | Sign out and Get Started stay on one line with no grey fill |
 
 An update counts as applied when its script finished here. Merging on GitHub is separate:
 check `git log` or the pull request list for that.

@@ -285,6 +285,14 @@
       "tested_on": null,
       "result": null,
       "feedback": []
+    },
+    {
+      "id": "014",
+      "title": "Fix: header buttons no longer wrap and have no grey fill",
+      "delivered": "2026-12-21T13:35+06:00",
+      "tested_on": null,
+      "result": null,
+      "feedback": []
     }
   ],
   "activity": [
@@ -459,6 +467,10 @@
     {
       "at": "2026-12-21T13:21+06:00",
       "text": "Decision D-025: One password, stored as a hash"
+    },
+    {
+      "at": "2026-12-21T13:35+06:00",
+      "text": "Update 014 delivered: Fix: header buttons no longer wrap and have no grey fill"
     }
   ]
 }

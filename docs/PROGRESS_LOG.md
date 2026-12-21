@@ -4,10 +4,10 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Summary
 
-- Updates delivered: **13**
+- Updates delivered: **14**
 - Updates tested: **4** (pass 1, partial 3, fail 0)
 - Updates with feedback: **4**
-- Awaiting your test: #005, #006, #007, #008, #009, #010, #011, #012, #013
+- Awaiting your test: #005, #006, #007, #008, #009, #010, #011, #012, #013, #014
 
 ## References
 
@@ -32,6 +32,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 | 011 | Updates tracker: UPDATES.md lists applied and not applied updates | 2026-12-20T20:25+06:00 | not yet | - | 0 |
 | 012 | Data safety: database check at start, daily backups, restore, full export | 2026-12-20T20:36+06:00 | not yet | - | 0 |
 | 013 | Password sign-in: optional password, sign-in screen, wrong-guess lockout | 2026-12-21T13:21+06:00 | not yet | - | 0 |
+| 014 | Fix: header buttons no longer wrap and have no grey fill | 2026-12-21T13:35+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -114,3 +115,4 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - 2026-12-20T20:36+06:00  Decision D-024: SQLite stays, with backups and a check
 - 2026-12-21T13:21+06:00  Update 013 delivered: Password sign-in: optional password, sign-in screen, wrong-guess lockout
 - 2026-12-21T13:21+06:00  Decision D-025: One password, stored as a hash
+- 2026-12-21T13:35+06:00  Update 014 delivered: Fix: header buttons no longer wrap and have no grey fill

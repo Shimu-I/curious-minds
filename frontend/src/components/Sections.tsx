@@ -1,35 +1,26 @@
 import type { ReactNode } from "react";
-import type { Summary } from "../types";
+import type { Paper, Summary } from "../types";
 import owl from "../assets/owl.webp";
 import type { Theme } from "../hooks";
 import { GitHubIcon, Icon, Leaf } from "./Icon";
 import type { IconName } from "./Icon";
 
-interface StartProps {
-  onStart: () => void;
-}
-
-function StartLink({ onStart, className, children }: StartProps & { className: string; children: ReactNode }) {
+function StartLink({ className, children }: { className: string; children: ReactNode }) {
   return (
-    <a
-      className={className}
-      href="#reader"
-      onClick={() => {
-        onStart();
-      }}
-    >
+    <a className={className} href="#/read">
       {children}
     </a>
   );
 }
 
 export function Header({
+  page,
   theme,
   toggleTheme,
-  onStart,
   canSignOut,
   onSignOut,
-}: StartProps & {
+}: {
+  page: "home" | "read";
   theme: Theme;
   toggleTheme: () => void;
   canSignOut: boolean;
@@ -45,10 +36,19 @@ export function Header({
         </span>
       </a>
       <nav className="pills" aria-label="Sections">
-        <a href="#home" className="on">Home</a>
-        <a href="#features">Features</a>
-        <a href="#community">Community</a>
-        <a href="#about">About</a>
+        {page === "home" ? (
+          <>
+            <a href="#home" className="on">Home</a>
+            <a href="#features">Features</a>
+            <a href="#community">Community</a>
+            <a href="#about">About</a>
+          </>
+        ) : (
+          <>
+            <a href="#home">Home</a>
+            <a href="#/read" className="on" aria-current="page">Notebook</a>
+          </>
+        )}
       </nav>
       <div className="top-actions">
         <button className="icon-btn" type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
@@ -59,9 +59,11 @@ export function Header({
             Sign out
           </button>
         )}
-        <StartLink className="ghost-btn" onStart={onStart}>
-          Get Started <Icon name="arrow" />
-        </StartLink>
+        {page === "home" && (
+          <StartLink className="ghost-btn">
+            Get Started <Icon name="arrow" />
+          </StartLink>
+        )}
       </div>
     </header>
   );
@@ -74,7 +76,7 @@ const FLOATS: { cls: string; icon: IconName; label: [string, string] }[] = [
   { cls: "f4", icon: "graph", label: ["Discover", "Connections"] },
 ];
 
-export function Hero({ onStart }: StartProps) {
+export function Hero() {
   return (
     <section className="hero">
       <div className="hero-text">
@@ -88,7 +90,7 @@ export function Hero({ onStart }: StartProps) {
           every passage linked to its page, and a library that stays on your computer.
         </p>
         <div className="cta-row">
-          <StartLink className="btn solid" onStart={onStart}>
+          <StartLink className="btn solid">
             Start Exploring <Icon name="arrow" />
           </StartLink>
           <a className="btn play" href="/docs">
@@ -167,12 +169,12 @@ export function Community() {
   );
 }
 
-export function CtaBar({ onStart }: StartProps) {
+export function CtaBar() {
   return (
     <section className="cta" id="about">
       <div className="cta-brand"><Leaf className="leaf big" /><span><b>TWCM</b><small>The World of Curious Minds</small></span></div>
       <div className="cta-copy"><h2>Ready to Explore the World of Research?</h2><p>Start your journey today. It is free, local and built for you.</p></div>
-      <StartLink className="btn solid" onStart={onStart}>Get Started Free <Icon name="arrow" /></StartLink>
+      <StartLink className="btn solid">Get Started Free <Icon name="arrow" /></StartLink>
     </section>
   );
 }
@@ -187,5 +189,55 @@ export function Footer() {
       </nav>
       <a className="icon-btn" href="https://github.com/Shimu-I/curious-minds" aria-label="TWCM on GitHub"><GitHubIcon /></a>
     </footer>
+  );
+}
+
+const STATUS_WORD: Record<string, string> = { unread: "Unread", reading: "Reading", understood: "Understood", revisit: "Revisit" };
+
+/** A small look at the notebook for the home page. The real work happens on its own page. */
+export function NotebookPreview({ papers, loaded }: { papers: Paper[]; loaded: boolean }) {
+  const shown = papers.slice(0, 4);
+  return (
+    <div className="window" id="reader">
+      <div className="win-bar" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className="win-body two">
+        <aside className="side" aria-label="Workspace">
+          <div className="side-brand">
+            <Leaf className="leaf" />
+            <b>TWCM</b>
+          </div>
+          <ul>
+            <li className="on"><Icon name="book" />Notebook</li>
+            <li className="soon"><Icon name="graph" />Connections</li>
+            <li className="soon"><Icon name="people" />Community</li>
+          </ul>
+        </aside>
+        <section className="doc" aria-label="Your notebook">
+          <div className="sheet preview">
+            <h3>Your notebook</h3>
+            {loaded && shown.length === 0 && <p className="meta">No papers yet. Add your first PDF to start reading.</p>}
+            {shown.length > 0 && (
+              <ul className="recent">
+                {shown.map((p) => (
+                  <li key={p.id}>
+                    <a href={`#/read/${encodeURIComponent(p.id)}`}>
+                      <span className="t">{p.title}</span>
+                      <span className="s">{STATUS_WORD[p.reading_status] ?? p.reading_status}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <a className="btn solid small" href="#/read">
+              Open notebook <Icon name="arrow" />
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }

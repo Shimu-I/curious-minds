@@ -4,10 +4,10 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 
 ## Summary
 
-- Updates delivered: **14**
+- Updates delivered: **15**
 - Updates tested: **4** (pass 1, partial 3, fail 0)
 - Updates with feedback: **4**
-- Awaiting your test: #005, #006, #007, #008, #009, #010, #011, #012, #013, #014
+- Awaiting your test: #005, #006, #007, #008, #009, #010, #011, #012, #013, #014, #015
 
 ## References
 
@@ -33,6 +33,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 | 012 | Data safety: database check at start, daily backups, restore, full export | 2026-12-20T20:36+06:00 | not yet | - | 0 |
 | 013 | Password sign-in: optional password, sign-in screen, wrong-guess lockout | 2026-12-21T13:21+06:00 | not yet | - | 0 |
 | 014 | Fix: header buttons no longer wrap and have no grey fill | 2026-12-21T13:35+06:00 | not yet | - | 0 |
+| 015 | Notebook on its own page at #/read, back button, remembered reading position | 2026-12-21T13:56+06:00 | not yet | - | 0 |
 
 ## Decisions
 
@@ -61,6 +62,7 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - **D-023 Notes keep their quote and page** (2026-12-20). Each highlight or note stores the quoted text and page as well as the passage id, so it survives a re-split of the paper. One highlight per passage; notes can be edited and removed.
 - **D-024 SQLite stays, with backups and a check** (2026-12-20). One local SQLite file is right for one reader over many years. It is checked at every start, backed up daily and before any upgrade, and everything can be exported as plain files.
 - **D-025 One password, stored as a hash** (2026-12-21). The app has one optional password. Only a salted scrypt hash is kept, in data/auth.json. Sign-in uses a signed cookie that lasts 30 days. Five wrong guesses lock sign-in for a minute. Changing the password signs everyone out. Required before the app is reachable from a phone.
+- **D-028 Notebook is its own page, position kept in the browser** (2026-12-21). The notebook has its own address (#/read/paper/tab/section) so back, forward, bookmarks and reloads work. The last place is remembered in this browser; with user accounts (D-027) it moves to the server per user.
 
 ## Feedback
 
@@ -116,3 +118,5 @@ Generated from `docs/progress.json`. Change it with `python3 scripts/twcm_log.py
 - 2026-12-21T13:21+06:00  Update 013 delivered: Password sign-in: optional password, sign-in screen, wrong-guess lockout
 - 2026-12-21T13:21+06:00  Decision D-025: One password, stored as a hash
 - 2026-12-21T13:35+06:00  Update 014 delivered: Fix: header buttons no longer wrap and have no grey fill
+- 2026-12-21T13:56+06:00  Update 015 delivered: Notebook on its own page at #/read, back button, remembered reading position
+- 2026-12-21T13:56+06:00  Decision D-028: Notebook is its own page, position kept in the browser

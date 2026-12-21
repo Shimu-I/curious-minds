@@ -32,15 +32,16 @@ function route(table: Record<string, unknown>) {
 
 beforeEach(() => {
   window.HTMLElement.prototype.scrollIntoView = vi.fn();
+  window.location.hash = "#/read";
+  localStorage.clear();
 });
 afterEach(() => vi.unstubAllGlobals());
 
-describe("home page", () => {
+describe("notebook page", () => {
   it("invites the first upload when the library is empty", async () => {
     route({ "/papers?": { items: [], total: 0 }, "/summary": summary(0) });
     render(<App />);
     expect(await screen.findByText("Add your first paper")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("The World of Curious Minds");
   });
 
   it("shows the real outline of the selected paper and opens a section", async () => {
@@ -82,15 +83,119 @@ describe("home page", () => {
   });
 
   it("says so when the local service is not running", async () => {
+    window.location.hash = "";
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("down")));
     render(<App />);
     expect(await screen.findByRole("alert")).toHaveTextContent("make run");
   });
 
   it("shows real library counts in the stats bar", async () => {
+    window.location.hash = "";
     route({ "/papers?": { items: [], total: 0 }, "/summary": summary(4) });
     render(<App />);
     expect(await screen.findByText("40")).toBeInTheDocument();
     expect(screen.getByText("Papers in your library").previousSibling).toHaveTextContent("4");
+  });
+});
+
+describe("home page", () => {
+  beforeEach(() => {
+    window.location.hash = "";
+  });
+
+  it("is a landing page with a preview, not the reader", async () => {
+    route({ "/papers?": { items: [paper], total: 1 }, "/summary": summary(1) });
+    render(<App />);
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("The World of Curious Minds");
+    expect(await screen.findByRole("link", { name: /Attention Is All You Need/ })).toHaveAttribute("href", "#/read/p1");
+    expect(screen.getByRole("link", { name: "Open notebook" })).toHaveAttribute("href", "#/read");
+    expect(screen.getByRole("link", { name: "Start Exploring" })).toHaveAttribute("href", "#/read");
+    expect(screen.queryByLabelText("Choose a paper")).toBeNull();
+  });
+
+  it("opens the notebook as its own page when a link is followed", async () => {
+    route({ "/papers?": { items: [], total: 0 }, "/summary": summary(0) });
+    render(<App />);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("link", { name: "Start Exploring" }));
+    expect(await screen.findByText("Add your first paper")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
+    expect(screen.getByRole("link", { name: "Notebook" })).toHaveAttribute("aria-current", "page");
+  });
+});
+
+describe("place in the notebook", () => {
+  const two = { ...paper, id: "p2", title: "Second Paper" };
+  const base = {
+    "/papers?": { items: [paper, two], total: 2 },
+    "/summary": summary(2),
+    "/papers/p1/processing": { status: "done", error: null, warnings: [] },
+    "/papers/p2/processing": { status: "done", error: null, warnings: [] },
+    "/papers/p1/outline": { status: "done", warnings: [], sections: [{ id: 1, ordinal: 1, level: 1, title: "Intro", page_start: 1, page_end: 2, chunk_count: 1 }] },
+    "/papers/p2/outline": { status: "done", warnings: [], sections: [{ id: 7, ordinal: 1, level: 1, title: "Results", page_start: 1, page_end: 2, chunk_count: 1 }] },
+    "/papers/p1/sections/1": {
+      id: 1, ordinal: 1, level: 1, title: "Intro", page_start: 1, page_end: 2, chunk_count: 1,
+      chunks: [{ id: 10, section_id: 1, kind: "paragraph", page: 1, page_end: 1, content: "Intro text." }],
+    },
+    "/papers/p2/sections/7": {
+      id: 7, ordinal: 1, level: 1, title: "Results", page_start: 1, page_end: 2, chunk_count: 1,
+      chunks: [{ id: 70, section_id: 7, kind: "paragraph", page: 1, page_end: 1, content: "Results are good." }],
+    },
+  };
+
+  it("opens the first paper when nothing is remembered and puts it in the address", async () => {
+    route(base);
+    render(<App />);
+    expect(await screen.findByRole("button", { name: /Intro/ })).toBeInTheDocument();
+    expect(window.location.hash).toBe("#/read/p1/overview");
+  });
+
+  it("opens a section from a link and keeps it in the address", async () => {
+    window.location.hash = "#/read/p2/overview/7";
+    route(base);
+    render(<App />);
+    expect(await screen.findByText(/Results are good\./)).toBeInTheDocument();
+  });
+
+  it("puts each opened section in the address and returns to the outline", async () => {
+    route(base);
+    render(<App />);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: /Intro/ }));
+    expect(window.location.hash).toBe("#/read/p1/overview/1");
+    await user.click(await screen.findByRole("button", { name: "Back to outline" }));
+    expect(window.location.hash).toBe("#/read/p1/overview");
+  });
+
+  it("returns to the remembered paper and section", async () => {
+    localStorage.setItem("twcm-position", JSON.stringify({ paperId: "p2", tab: "overview", sectionId: 7 }));
+    route(base);
+    render(<App />);
+    expect(await screen.findByText(/Results are good\./)).toBeInTheDocument();
+    expect(window.location.hash).toBe("#/read/p2/overview/7");
+  });
+
+  it("falls back to the first paper when the one in the address is gone", async () => {
+    window.location.hash = "#/read/missing/overview";
+    route(base);
+    render(<App />);
+    expect(await screen.findByRole("button", { name: /Intro/ })).toBeInTheDocument();
+    expect(window.location.hash).toBe("#/read/p1/overview");
+  });
+
+  it("goes back to the outline when the section in the address does not exist", async () => {
+    window.location.hash = "#/read/p1/overview/99";
+    route(base);
+    render(<App />);
+    expect(await screen.findByRole("button", { name: /Intro/ })).toBeInTheDocument();
+    expect(window.location.hash).toBe("#/read/p1/overview");
+  });
+
+  it("saves where the reader is", async () => {
+    window.location.hash = "#/read/p2/overview/7";
+    route(base);
+    render(<App />);
+    await screen.findByText(/Results are good\./);
+    expect(JSON.parse(localStorage.getItem("twcm-position") ?? "null")).toEqual({ paperId: "p2", tab: "overview", sectionId: 7 });
   });
 });

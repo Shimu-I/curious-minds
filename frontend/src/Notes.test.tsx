@@ -40,6 +40,8 @@ function backend() {
 afterEach(() => vi.unstubAllGlobals());
 
 async function openSection() {
+  localStorage.clear();
+  window.location.hash = "#/read";
   const user = userEvent.setup();
   render(<App />);
   await user.click(await screen.findByRole("button", { name: /Intro/ }));

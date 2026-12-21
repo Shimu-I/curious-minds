@@ -11,6 +11,8 @@ import type {
   ReadingStatus,
   Section,
 } from "../types";
+import { loadPosition, savePosition } from "../router";
+import type { ReadTarget, Route, Tab } from "../router";
 import { Icon, Leaf } from "./Icon";
 
 const STATUS_LABEL: Record<ReadingStatus, string> = {
@@ -19,8 +21,6 @@ const STATUS_LABEL: Record<ReadingStatus, string> = {
   understood: "Understood",
   revisit: "Revisit",
 };
-
-type Tab = "overview" | "figures" | "notes";
 
 export interface NoteActions {
   notes: Note[];
@@ -33,14 +33,13 @@ export interface NoteActions {
 interface Props {
   library: Library;
   notify: (message: string) => void;
-  openPicker: number; // changes each time a "Start Exploring" button asks for the file picker
+  route: Route;
+  go: (target: ReadTarget, replace?: boolean) => void;
 }
 
-export function Reader({ library, notify, openPicker }: Props) {
+export function Reader({ library, notify, route, go }: Props) {
   const { papers, summary } = library;
   const fileIn = useRef<HTMLInputElement>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [tab, setTab] = useState<Tab>("overview");
   const [busy, setBusy] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const [processing, setProcessing] = useState<Processing | null>(null);
@@ -50,24 +49,35 @@ export function Reader({ library, notify, openPicker }: Props) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [notes, setNotes] = useState<Note[]>([]);
 
-  const paper: Paper | undefined = papers.find((p) => p.id === selectedId) ?? papers[0];
+  const paper: Paper | undefined = papers.find((p) => p.id === route.paperId);
   const paperId = paper?.id;
+  const tab = route.tab;
+  const sectionId = route.sectionId;
+  const latest = useRef({ tab, go, notify });
+  latest.current = { tab, go, notify };
 
-  // Open the file picker when a "Start Exploring" button asks for it and there is nothing to read.
-  const lastPicker = useRef(openPicker);
+  // Opening the notebook without a paper in the address resumes where the reader left off.
   useEffect(() => {
-    if (openPicker !== lastPicker.current) {
-      lastPicker.current = openPicker;
-      if (library.loaded && papers.length === 0) fileIn.current?.click();
+    if (!library.loaded || papers.length === 0 || paper) return;
+    const saved = loadPosition();
+    const resume = saved ? papers.find((p) => p.id === saved.paperId) : undefined;
+    if (resume && saved && !route.paperId) {
+      go({ paperId: resume.id, tab: saved.tab, sectionId: saved.sectionId }, true);
+    } else {
+      go({ paperId: (resume ?? papers[0]).id }, true);
     }
-  }, [openPicker, library.loaded, papers.length]);
+  }, [library.loaded, papers, paper, route.paperId, go]);
+
+  // Remember the place so the next visit opens right here.
+  useEffect(() => {
+    if (paperId) savePosition({ paperId, tab, sectionId });
+  }, [paperId, tab, sectionId]);
 
   // Follow the selected paper until it is split into sections.
   useEffect(() => {
     setProcessing(null);
     setOutline(null);
     setCaptions(null);
-    setSection(null);
     setLoadError(null);
     if (!paperId) return;
     let cancelled = false;
@@ -94,6 +104,24 @@ export function Reader({ library, notify, openPicker }: Props) {
       window.clearTimeout(timer);
     };
   }, [paperId]);
+
+  // The section in the address is the section on screen.
+  useEffect(() => {
+    setSection(null);
+    if (!paperId || !sectionId) return;
+    let cancelled = false;
+    api
+      .section(paperId, sectionId)
+      .then((s) => !cancelled && setSection(s))
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        latest.current.notify(err instanceof Error ? err.message : "Could not open that section.");
+        latest.current.go({ paperId, tab: latest.current.tab }, true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [paperId, sectionId]);
 
   useEffect(() => {
     setNotes([]);
@@ -175,8 +203,7 @@ export function Reader({ library, notify, openPicker }: Props) {
       try {
         const added = await api.upload(file);
         await library.refresh();
-        setSelectedId(added.id);
-        setTab("overview");
+        go({ paperId: added.id });
         notify("Paper added. Splitting it into sections now.");
       } catch (err) {
         notify(err instanceof Error ? err.message : "Could not add that file.");
@@ -185,16 +212,11 @@ export function Reader({ library, notify, openPicker }: Props) {
         if (fileIn.current) fileIn.current.value = "";
       }
     },
-    [library, notify],
+    [library, notify, go],
   );
 
-  const openSection = async (id: number) => {
-    if (!paperId) return;
-    try {
-      setSection(await api.section(paperId, id));
-    } catch (err) {
-      notify(err instanceof Error ? err.message : "Could not open that section.");
-    }
+  const openSection = (id: number) => {
+    if (paperId) go({ paperId, tab: "overview", sectionId: id });
   };
 
   const changeStatus = async (value: ReadingStatus) => {
@@ -217,7 +239,7 @@ export function Reader({ library, notify, openPicker }: Props) {
   const pct = total ? Math.round((summary.reading.understood / total) * 100) : 0;
 
   return (
-    <div className="window" id="win">
+    <div className="window flat" id="win">
       <div className="win-bar" aria-hidden="true">
         <i />
         <i />
@@ -263,10 +285,7 @@ export function Reader({ library, notify, openPicker }: Props) {
               <span className="sr">Choose a paper</span>
               <select
                 value={paper?.id ?? ""}
-                onChange={(e) => {
-                  setSelectedId(e.target.value);
-                  setTab("overview");
-                }}
+                onChange={(e) => go({ paperId: e.target.value })}
                 disabled={papers.length === 0}
               >
                 {papers.length === 0 && <option value="">No papers yet</option>}
@@ -300,7 +319,8 @@ export function Reader({ library, notify, openPicker }: Props) {
             onDrop={onDrop}
           >
             {busy && <p className="state" role="status">{busy}</p>}
-            {!busy && !paper && (
+            {!busy && !paper && papers.length > 0 && <p className="state" role="status">Opening your paper…</p>}
+            {!busy && !paper && papers.length === 0 && library.loaded && (
               <div className="drop">
                 <Icon name="doc" />
                 <h3>Add your first paper</h3>
@@ -314,17 +334,15 @@ export function Reader({ library, notify, openPicker }: Props) {
               <PaperView
                 paper={paper}
                 tab={tab}
-                setTab={(t) => {
-                  setTab(t);
-                  setSection(null);
-                }}
+                setTab={(t) => go({ paperId: paper.id, tab: t })}
                 processing={processing}
                 outline={outline}
                 captions={captions}
                 section={section}
+                sectionPending={sectionId !== undefined && !section}
                 error={loadError}
                 onOpenSection={openSection}
-                onBack={() => setSection(null)}
+                onBack={() => go({ paperId: paper.id, tab })}
                 onStatus={changeStatus}
                 noteActions={noteActions}
               />
@@ -361,6 +379,7 @@ interface ViewProps {
   outline: Outline | null;
   captions: Chunk[] | null;
   section: Section | null;
+  sectionPending: boolean;
   error: string | null;
   onOpenSection: (id: number) => void;
   onBack: () => void;
@@ -405,7 +424,8 @@ function PaperView(p: ViewProps) {
         {!p.error && processing?.status === "failed" && (
           <p className="state err" role="alert">{processing.error ?? "This paper could not be split into sections."}</p>
         )}
-        {!p.error && outline && p.tab === "overview" && !p.section && (
+        {!p.error && p.sectionPending && <p className="state" role="status">Opening the section…</p>}
+        {!p.error && outline && p.tab === "overview" && !p.section && !p.sectionPending && (
           <>
             <p className="meta">
               {paper.page_count} pages, {outline.sections.length} sections
